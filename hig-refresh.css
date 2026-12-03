@@ -405,3 +405,9 @@
 @media (prefers-reduced-motion: reduce) {
   @view-transition { navigation: none; }
 }
+
+/* ---------- Footer：LINE／IG／Behance 改為圖示按鈕 ---------- */
+.footer-pills { align-items: center; }
+.footer-ico { display: inline-grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: #fff; border: 1px solid var(--line); color: var(--navy); flex: none; transition: background-color .25s, border-color .25s, transform .25s var(--ease-spring); }
+.footer-ico svg { width: 24px; height: 24px; display: block; }
+.footer-ico:hover { background: var(--lime); border-color: var(--lime); transform: scale(1.08); }
