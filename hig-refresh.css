@@ -416,3 +416,8 @@
 .menu-icons { display: flex; justify-content: center; gap: 16px; }
 .menu-ico { width: 56px; height: 56px; }
 .menu-ico svg { width: 28px; height: 28px; }
+
+/* ---------- 頁首：LINE／IG／Behance 圖示按鈕 ---------- */
+.header-pills { align-items: center; }
+.header-ico { width: 36px; height: 36px; }
+.header-ico svg { width: 20px; height: 20px; }
