@@ -1891,3 +1891,4 @@ ul, ol { list-style: none; }
 
 /* ---------- 首頁周邊卡片小標：拿掉萊姆綠底，只留藍色文字 ---------- */
 .ge-tier, .ge-soon .ge-tier { background: none; padding: 0; border-radius: 0; }
+.pill-ico-face { display: inline-block; width: 22px; height: 17px; flex: none; background: currentColor; -webkit-mask: url(assets/icons/design-face.svg) center / contain no-repeat; mask: url(assets/icons/design-face.svg) center / contain no-repeat; }
