@@ -1880,3 +1880,7 @@ ul, ol { list-style: none; }
   .gp-tab-price { font-size: 10.5px; }
   .gp-tab-price .num { font-size: 13.5px; }
 }
+
+/* ---------- 商品規格標題：拿掉萊姆綠底，只留藍色文字 ---------- */
+.gp-specs b { background: none; border-radius: 0; justify-content: flex-start; width: 56px; }
+@media (max-width: 760px) { .gp-specs b { width: 48px; } }
