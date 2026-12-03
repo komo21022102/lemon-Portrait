@@ -1888,3 +1888,6 @@ ul, ol { list-style: none; }
 /* ---------- 首頁作品格：方形插畫完整顯示（不裁切） ---------- */
 .f-card.art-fit { background: var(--card-grey); }
 .f-card.art-fit img { object-fit: contain; padding: 5%; }
+
+/* ---------- 首頁周邊卡片小標：拿掉萊姆綠底，只留藍色文字 ---------- */
+.ge-tier, .ge-soon .ge-tier { background: none; padding: 0; border-radius: 0; }
