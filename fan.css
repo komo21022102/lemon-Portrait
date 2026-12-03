@@ -99,17 +99,14 @@
    ========================================================= */
 .ds-center { text-align: center; margin-top: 22px; }
 
-/* ---------- Three pillars ---------- */
-.ds-pillar-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; max-width: 1120px; margin-inline: auto; }
-.ds-pillar { position: relative; display: flex; flex-direction: column; background: var(--beige); border-radius: 28px; padding: 32px 28px 28px; transition: transform .4s var(--ease-spring), box-shadow .4s var(--ease); }
-.ds-pillar:hover { transform: translateY(-6px); box-shadow: 0 24px 50px -36px rgba(45,73,112,.55); }
-.ds-no { position: absolute; top: 26px; right: 28px; font-family: var(--font-en); font-weight: 800; font-size: 28px; color: var(--line); line-height: 1; }
-.ds-ico { width: 64px; height: 64px; border-radius: 50%; background: var(--lime); display: grid; place-items: center; }
-.ds-ico svg { width: 32px; height: 32px; fill: none; stroke: var(--navy); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-.ds-ico svg .fill { fill: var(--navy); stroke: none; }
-.ds-pillar h3 { font-size: 20px; font-weight: 900; color: var(--navy); margin-top: 18px; }
-.ds-pillar p { font-size: 14px; color: var(--ink-2); line-height: 1.8; margin-top: 10px; flex: 1; }
-.ds-more { display: inline-flex; align-items: center; gap: 8px; margin-top: 18px; font-size: 14px; font-weight: 700; color: var(--navy); }
+/* ---------- Anchor tabs (hero) ---------- */
+.fan-hero:has(.ds-tabs) { padding-bottom: clamp(40px, 5vw, 64px); }
+.page-fan main > section { scroll-margin-top: 72px; }
+.ds-tabs { display: inline-flex; gap: 6px; margin-top: 32px; padding: 6px; background: var(--beige); border-radius: 999px; }
+.ds-tabs a { display: inline-flex; align-items: center; gap: 8px; height: 48px; padding: 0 22px 0 8px; border-radius: 999px; font-size: 15px; font-weight: 700; color: var(--navy); transition: background-color .25s, transform .25s var(--ease-spring); }
+.ds-tabs a:hover { background: #fff; transform: translateY(-2px); }
+.ds-tab-ico { width: 34px; height: 34px; border-radius: 50%; background: var(--lime); display: grid; place-items: center; flex: none; }
+.ds-tab-ico svg { width: 19px; height: 19px; fill: none; stroke: var(--navy); stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
 
 /* ---------- Service blocks ---------- */
 .ds-tag { display: flex; align-items: center; gap: 10px; font-family: var(--font-en); font-weight: 700; font-size: 13px; letter-spacing: .08em; color: var(--muted); margin-bottom: 10px; }
@@ -156,18 +153,15 @@
 #ds-fan .fan-scene, #ds-fan .fan-item { background: #fff; }
 
 @media (max-width: 960px) {
-  .ds-pillar-grid { grid-template-columns: 1fr; max-width: 560px; }
   .ds-split { grid-template-columns: 1fr; }
   .ds-split-rev .ds-copy { order: 0; }
   .ds-case, .ds-formats { max-width: 560px; margin-inline: auto; width: 100%; }
 }
 @media (max-width: 560px) {
-  .ds-pillar { padding: 24px 22px 22px; display: grid; grid-template-columns: 56px 1fr; column-gap: 16px; align-items: start; }
-  .ds-pillar .ds-ico { width: 56px; height: 56px; grid-row: 1 / span 3; }
-  .ds-pillar h3 { margin-top: 2px; font-size: 18px; }
-  .ds-pillar p { margin-top: 6px; }
-  .ds-pillar .ds-more { margin-top: 10px; }
-  .ds-no { top: 20px; right: 20px; font-size: 22px; }
+  .ds-tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); width: 100%; border-radius: 22px; margin-top: 26px; }
+  .ds-tabs a { flex-direction: column; justify-content: center; gap: 4px; height: auto; padding: 10px 4px; border-radius: 16px; font-size: 13px; }
+  .ds-tab-ico { width: 30px; height: 30px; }
+  .ds-tab-ico svg { width: 17px; height: 17px; }
   .ds-checks li { padding: 14px 16px; }
   .ds-format { padding: 10px; border-radius: 14px; }
   .ds-format b { font-size: 12.5px; }
