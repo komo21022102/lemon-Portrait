@@ -43,7 +43,7 @@
   // Order follows the staggered grid in Figma (1352:2110):
   // row 1 = illustrations, rows 2–3 = T-shirt mockups (full-bleed photos)
   const familyData = [
-    ['art-happy-family-hd', 'Happy Family 大家族合畫', 'photo'],
+    ['art-moffat-hd', '獸設 Q 版插畫：拿著畫筆與調色盤的黑白毛孩角色「莫菲特」', 'art-fit'],
     ['art-sweet-family-hd', 'Sweet Family 全家福', 'photo'],
     ['art-wedding-hd', 'Happy Wedding 婚禮插畫', 'photo'],
     ['frame-love-mom-hd', '木框插畫：Love Mom 媽媽與家人、毛孩', 'photo'],

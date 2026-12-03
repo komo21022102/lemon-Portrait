@@ -1884,3 +1884,7 @@ ul, ol { list-style: none; }
 /* ---------- 商品規格標題：拿掉萊姆綠底，只留藍色文字 ---------- */
 .gp-specs b { background: none; border-radius: 0; justify-content: flex-start; width: 56px; }
 @media (max-width: 760px) { .gp-specs b { width: 48px; } }
+
+/* ---------- 首頁作品格：方形插畫完整顯示（不裁切） ---------- */
+.f-card.art-fit { background: var(--card-grey); }
+.f-card.art-fit img { object-fit: contain; padding: 5%; }
