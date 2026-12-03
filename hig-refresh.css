@@ -421,3 +421,6 @@
 .header-pills { align-items: center; }
 .header-ico { width: 36px; height: 36px; }
 .header-ico svg { width: 20px; height: 20px; }
+/* 頁首「設計服務」按鈕：白底、藍框、藍字藍圖示 */
+.header-pills .pill-outline { background: #fff; border-color: var(--navy); color: var(--navy); }
+.header-pills .pill-outline:hover { background: var(--lime); border-color: var(--navy); color: var(--navy); }
