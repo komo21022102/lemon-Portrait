@@ -198,3 +198,102 @@
 .ds-split.ds-solo { grid-template-columns: 1fr; }
 .ds-solo .ds-checks { grid-template-columns: 1fr 1fr; }
 @media (max-width: 900px) { .ds-solo .ds-checks { grid-template-columns: 1fr; } }
+
+/* =========================================================
+   設計服務頁 v2（依 Figma「設計服務頁-1440」）
+   ========================================================= */
+/* ---------- Hero：左文案、右精選案例輪播 ---------- */
+.dsh { padding-bottom: clamp(48px, 6vw, 72px); }
+.dsh-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.36fr); gap: clamp(28px, 5vw, 80px); align-items: center; margin-top: clamp(20px, 4vw, 40px); }
+.dsh-title { font-family: var(--font-title); font-weight: 700; color: #2b4c7d; font-size: clamp(34px, 4.1vw, 59px); line-height: 1.16; letter-spacing: .01em; }
+.dsh-title .nowrap { display: block; }
+.dsh-lead { font-size: 15px; color: #555; line-height: 1.95; margin-top: 18px; }
+.dsh-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 44px; }
+.dsh-actions .btn { min-height: 46px; padding: 0 22px; font-size: 14px; gap: 14px; }
+.dsh-actions .arrow-down { font-style: normal; font-weight: 700; }
+.dsh-slider { margin: 0; }
+.dsh-slider .gp-slides { border-radius: 4px; }
+.dsh-slide { flex: 0 0 100%; margin: 0; scroll-snap-align: start; scroll-snap-stop: always; }
+.dsh-slide img { display: block; width: 100%; height: auto; aspect-ratio: 742 / 470; object-fit: cover; object-position: top center; }
+.dsh-slide figcaption { display: flex; justify-content: center; align-items: center; gap: 8px; margin-top: 6px; padding: 12px; border-block: 1.25px solid #2b4c7d; font-size: 17px; font-weight: 700; }
+.dsh-slide figcaption b { color: #2d4970; font-family: var(--font-en); }
+.dsh-slide figcaption b::after { content: "｜"; color: #2d4970; font-weight: 400; margin-left: 4px; }
+.dsh-slide figcaption span { color: #ac7f5e; }
+.dsh-show .gp-dots { margin-top: 14px; }
+
+/* ---------- Work：三張案例卡 ---------- */
+.ds-work-head { margin-bottom: clamp(24px, 3vw, 36px); }
+.ds-work-head .ds-tag { color: #52657a; }
+.ds-work-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+.ds-work-card { display: flex; flex-direction: column; background: #fff; border: 1px solid #e7e1da; border-radius: 20px; overflow: hidden; transition: transform .35s var(--ease-spring), box-shadow .35s; }
+.ds-work-card:hover { transform: translateY(-4px); box-shadow: 0 24px 40px -30px rgba(45,73,112,.55); }
+.ds-work-img { display: block; aspect-ratio: 434 / 271; overflow: hidden; }
+.ds-work-img img { width: 100%; height: 100%; object-fit: cover; object-position: top center; transition: transform .6s var(--ease); }
+.ds-work-card:hover .ds-work-img img { transform: scale(1.04); }
+.ds-work-body { display: flex; flex-direction: column; padding: 20px 18px 22px; }
+.ds-work-body small { font-family: var(--font-en); font-size: 14px; font-weight: 700; color: #2d4970; line-height: 1.5; }
+.ds-work-body b { margin-top: 24px; font-size: 24px; line-height: 1.5; letter-spacing: .02em; color: #2d4970; }
+.ds-work-body > span { margin-top: 8px; font-size: 16px; line-height: 1.85; color: #555; }
+
+/* ---------- Web UI ---------- */
+.ds-web-split { grid-template-columns: minmax(0, 1.38fr) minmax(0, 1fr); align-items: start; }
+.ds-web-split .ds-lead { font-size: 16px; line-height: 34px; color: #555; }
+.ds-em { font-style: normal; font-size: 24px; color: #2b4c7d; }
+.ds-points { display: grid; grid-template-columns: 1fr 1fr; gap: 26px 49px; margin-top: 56px; }
+.ds-points li { display: grid; gap: 9px; }
+.ds-points b { display: flex; align-items: center; gap: 10px; font-size: 24px; line-height: 1.5; letter-spacing: .02em; color: #2d4970; }
+.ds-points b::before { content: "\2713"; display: inline-grid; place-items: center; flex: none; width: 22px; height: 22px; border-radius: 50%; background: #cde36f; font-size: 13px; }
+.ds-points span { font-size: 16px; line-height: 30px; color: #555; }
+.ds-more { display: flex; flex-wrap: wrap; align-items: center; gap: 15px; margin-top: 66px; }
+.ds-more p { font-size: 25px; font-weight: 700; color: #2d4970; }
+.ds-more .btn { min-height: 46px; padding: 0 22px; font-size: 16px; gap: 14px; }
+.ds-wire { display: block; width: 100%; max-width: 465px; height: auto; margin-left: auto; }
+.ds-note.ds-note-wide { margin-top: clamp(40px, 4vw, 52px); background: #f7faea; border: 0; border-radius: 0; padding: 16px clamp(20px, 4vw, 40px) 22px; }
+.ds-note-wide .ds-note-title { font-size: 27.7px; font-weight: 700; text-align: center; }
+.ds-note-wide .ds-note-list { width: fit-content; max-width: 100%; margin: 20px auto 0; gap: 15px; }
+.ds-note-wide .ds-note-list > div { grid-template-columns: auto 1fr; gap: 14px; }
+.ds-note-wide .ds-note-list dt { background: none; padding: 0; text-align: left; min-width: 52px; }
+.ds-note-wide .ds-note-list dd { line-height: 1.7; }
+.ds-note-wide .ds-note-list dd b { color: #2b2b2b; }
+
+/* ---------- 宣傳品／節日商品：圖片 ---------- */
+#ds-ads, #ds-illust { padding-top: clamp(48px, 6vw, 72px); }
+.ds-art { display: block; width: 100%; height: auto; }
+.ds-photo { display: block; width: 100%; height: auto; border-radius: 30px; }
+#ds-ads .ds-lead, #ds-illust .ds-lead { line-height: 2; }
+
+@media (max-width: 960px) {
+  .dsh-grid, .ds-web-split { grid-template-columns: 1fr; }
+  .ds-work-grid { grid-template-columns: 1fr; max-width: 520px; margin-inline: auto; }
+  .ds-wire { margin-inline: auto; max-width: 360px; }
+  .ds-art, .ds-photo { max-width: 560px; margin-inline: auto; }
+}
+@media (max-width: 640px) {
+  .dsh-lead br, .ds-lead br { display: none; }
+  .dsh-actions { flex-wrap: nowrap; margin-top: 28px; }
+  .dsh-actions .btn { flex: 1 1 0; justify-content: center; padding: 0 12px; white-space: nowrap; }
+  .dsh-slide figcaption { font-size: 14px; padding: 10px 6px; }
+  .ds-work-body b { margin-top: 12px; font-size: 20px; }
+  .ds-work-body > span { font-size: 14.5px; }
+  .ds-em { font-size: 20px; }
+  .ds-points { grid-template-columns: 1fr; gap: 20px; margin-top: 32px; }
+  .ds-points b { font-size: 19px; }
+  .ds-points span { font-size: 14.5px; line-height: 1.8; }
+  .ds-more { margin-top: 36px; gap: 12px; }
+  .ds-more p { font-size: 19px; }
+  .ds-note-wide .ds-note-title { font-size: 22px; }
+  .ds-note-wide .ds-note-list > div { grid-template-columns: 1fr; gap: 2px; }
+  .ds-note-wide .ds-note-list dd br { display: none; }
+}
+/* 應援委託小提醒：接在應援區下方、同一塊米色底 */
+#ds-fan { padding-bottom: clamp(32px, 4vw, 48px); }
+.fan-notice.section-beige { padding-top: 0; padding-bottom: clamp(40px, 5vw, 64px); }
+.fan-notice.section-beige .fan-notice-card { background: #fff; border-color: #fff; }
+/* 設計製作流程：依 Figma 上 3 下 2 */
+@media (min-width: 961px) {
+  .ds-process .steps { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 40px 48px; max-width: 1040px; }
+  .ds-process .step { grid-column: span 2; }
+  .ds-process .step:nth-child(4) { grid-column: 2 / span 2; }
+  .ds-process .step:nth-child(5) { grid-column: 4 / span 2; }
+}
+.ds-note-wide .ds-note-list dd { margin: 0; }
