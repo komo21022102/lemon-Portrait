@@ -297,3 +297,5 @@
   .ds-process .step:nth-child(5) { grid-column: 4 / span 2; }
 }
 .ds-note-wide .ds-note-list dd { margin: 0; }
+#ds-ads .ds-more { margin-top: 32px; }
+#ds-ads .ds-more p { font-size: 20px; }
