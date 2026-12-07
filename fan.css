@@ -299,3 +299,20 @@
 .ds-note-wide .ds-note-list dd { margin: 0; }
 #ds-ads .ds-more { margin-top: 32px; }
 #ds-ads .ds-more p { font-size: 20px; }
+
+/* ---------- 案例卡：可展開的價格清單 ---------- */
+.ds-work-link { display: flex; flex-direction: column; flex: 1; }
+.ds-price { margin: 0 18px 18px; border-top: 1px solid #ece6de; }
+.ds-price summary { list-style: none; display: flex; align-items: center; justify-content: center; gap: 8px; margin-top: 14px; min-height: 42px; border-radius: 99px; background: var(--beige); font-size: 14.5px; font-weight: 700; color: #2d4970; cursor: pointer; transition: background-color .25s; }
+.ds-price summary::-webkit-details-marker { display: none; }
+.ds-price summary:hover { background: var(--lime); }
+.ds-price-ico { width: 8px; height: 8px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: translateY(-2px) rotate(45deg); transition: transform .3s var(--ease); }
+.ds-price[open] .ds-price-ico { transform: translateY(2px) rotate(-135deg); }
+.ds-price[open] summary { background: var(--lime); }
+.ds-price-list { display: grid; gap: 2px; margin-top: 12px; }
+.ds-price-list li { display: flex; align-items: baseline; gap: 6px; padding: 8px 4px; border-bottom: 1px dashed #ece6de; font-size: 15px; color: #555; }
+.ds-price-list li:last-child { border-bottom: 0; }
+.ds-price-list span { flex: 1; color: #2b2b2b; }
+.ds-price-list b { font-family: var(--font-en); font-size: 17px; color: #2d4970; white-space: nowrap; }
+.ds-price-list small { font-size: 12.5px; color: var(--muted); white-space: nowrap; }
+.ds-price-note { margin-top: 4px; font-size: 12.5px; color: #ac7f5e; text-align: right; }
