@@ -310,9 +310,10 @@
 .ds-price[open] .ds-price-ico { transform: translateY(2px) rotate(-135deg); }
 .ds-price[open] summary { background: var(--lime); }
 .ds-price-list { display: grid; gap: 2px; margin-top: 12px; }
-.ds-price-list li { display: flex; align-items: baseline; gap: 6px; padding: 8px 4px; border-bottom: 1px dashed #ece6de; font-size: 15px; color: #555; }
+.ds-price-list li { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 6px; padding: 8px 4px; border-bottom: 1px dashed #ece6de; font-size: 15px; color: #555; }
 .ds-price-list li:last-child { border-bottom: 0; }
-.ds-price-list span { flex: 1; color: #2b2b2b; }
+.ds-price-list span { flex: 1 0 auto; color: #2b2b2b; }
+.ds-price-list b { margin-left: auto; }
 .ds-price-list b { font-family: var(--font-en); font-size: 17px; color: #2d4970; white-space: nowrap; }
 .ds-price-list small { font-size: 12.5px; color: var(--muted); white-space: nowrap; }
 .ds-price-note { margin-top: 4px; font-size: 12.5px; color: #ac7f5e; text-align: right; }
