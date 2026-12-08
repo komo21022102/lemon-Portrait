@@ -1907,7 +1907,7 @@ ul, ol { list-style: none; }
 .rp-filters button:hover { border-color: var(--navy); color: var(--navy); }
 .rp-filters button.is-active { background: var(--navy); border-color: var(--navy); color: #fff; font-weight: 700; }
 .rp-wall { columns: 4 240px; column-gap: 16px; }
-.rp-item { break-inside: avoid; margin-bottom: 18px; }
+.rp-item { break-inside: avoid; margin-bottom: 16px; }
 .rp-item[hidden] { display: none; }
 .rp-item button { display: block; width: 100%; padding: 0; border-radius: 20px; overflow: hidden; background: var(--beige-200); cursor: zoom-in; }
 .rp-item img { display: block; width: 100%; height: auto; transition: transform .5s var(--ease); }
@@ -1918,7 +1918,7 @@ ul, ol { list-style: none; }
 @media (max-width: 640px) {
   .rp-title { font-size: 26px; }
   .rp-wall { columns: 2; column-gap: 10px; }
-  .rp-item { margin-bottom: 14px; }
+  .rp-item { margin-bottom: 10px; }
   .rp-item button { border-radius: 14px; }
   .rp-cap { font-size: 12px; }
   .rp-filters { flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; scroll-padding-inline: var(--gutter); margin-inline: calc(var(--gutter) * -1); padding-inline: var(--gutter); scrollbar-width: none; }
