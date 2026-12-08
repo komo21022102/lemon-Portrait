@@ -250,6 +250,12 @@
   document.addEventListener('click', (e) => {
     const work = e.target.closest('.w-item');
     if (work) { openLB(works, works.indexOf(work.dataset.full)); return; }
+    const real = e.target.closest('.rp-item:not([hidden]) [data-full]');
+    if (real) {
+      const list = $$('.rp-item:not([hidden]) [data-full]').map((b) => b.dataset.full);
+      openLB(list, list.indexOf(real.dataset.full));
+      return;
+    }
     const fam = e.target.closest('.f-card[data-full]');
     if (fam) {
       const list = $$('.f-card[data-full]').map((c) => c.dataset.full);
@@ -275,6 +281,18 @@
   lb.addEventListener('touchstart', (e) => { lsx = e.touches[0].clientX; }, { passive: true });
   lb.addEventListener('touchend', (e) => { if (lsx == null) return; const dx = e.changedTouches[0].clientX - lsx; if (Math.abs(dx) > 40) show(idx + (dx < 0 ? 1 : -1)); lsx = null; });
   }
+
+  /* ---------- 周邊頁：客人訂製實拍牆分類 ---------- */
+  const rpBtns = $$('.rp-filters [data-rp]');
+  rpBtns.forEach((btn) => btn.addEventListener('click', () => {
+    const f = btn.dataset.rp;
+    rpBtns.forEach((b) => { b.classList.toggle('is-active', b === btn); b.setAttribute('aria-selected', String(b === btn)); });
+    $$('.rp-item').forEach((it, i) => {
+      const show = f === 'all' || it.dataset.cat === f;
+      it.hidden = !show;
+      if (show && !reduceMotion) it.animate([{ opacity: 0, transform: 'translateY(12px)' }, { opacity: 1, transform: 'none' }], { duration: 400, delay: Math.min(i, 8) * 40, easing: 'ease-out', fill: 'backwards' });
+    });
+  }));
 
   /* ---------- PLAN B 周邊分頁（零錢包／帆布包／T 恤） ---------- */
   const pbTabs = $('.pb-tabs');

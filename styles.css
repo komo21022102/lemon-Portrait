@@ -1892,3 +1892,52 @@ ul, ol { list-style: none; }
 /* ---------- 首頁周邊卡片小標：拿掉萊姆綠底，只留藍色文字 ---------- */
 .ge-tier, .ge-soon .ge-tier { background: none; padding: 0; border-radius: 0; }
 .pill-ico-face { display: inline-block; width: 22px; height: 17px; flex: none; background: currentColor; -webkit-mask: url(assets/icons/design-face.svg) center / contain no-repeat; mask: url(assets/icons/design-face.svg) center / contain no-repeat; }
+
+/* ---------- 實拍：周邊頁「客人訂製實拍」牆 ---------- */
+.gp-real-jump { margin-top: 20px; text-align: center; font-size: 15px; color: var(--ink-2); }
+.gp-real-jump a { display: inline-flex; align-items: center; gap: 6px; padding: 8px 4px; }
+.gp-real-jump b { color: var(--navy); text-decoration: underline; text-underline-offset: 4px; }
+.rp { scroll-margin-top: 40px; }
+.rp-head { text-align: center; }
+.rp-eyebrow { font-family: var(--font-en); font-size: 13px; font-weight: 700; letter-spacing: .18em; color: var(--tan); }
+.rp-title { margin-top: 8px; font-family: var(--font-title); font-size: 36px; line-height: 1.4; font-weight: 700; color: var(--navy); }
+.rp-desc { margin-top: 10px; color: var(--ink-2); }
+.rp-filters { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; margin: 28px 0 32px; }
+.rp-filters button { height: 40px; padding: 0 18px; border-radius: 999px; background: #fff; border: 1px solid var(--line); font-size: 14px; color: var(--ink-2); transition: background-color .25s, color .25s, border-color .25s; }
+.rp-filters button:hover { border-color: var(--navy); color: var(--navy); }
+.rp-filters button.is-active { background: var(--navy); border-color: var(--navy); color: #fff; font-weight: 700; }
+.rp-wall { columns: 4 240px; column-gap: 16px; }
+.rp-item { break-inside: avoid; margin-bottom: 18px; }
+.rp-item[hidden] { display: none; }
+.rp-item button { display: block; width: 100%; padding: 0; border-radius: 20px; overflow: hidden; background: var(--beige-200); cursor: zoom-in; }
+.rp-item img { display: block; width: 100%; height: auto; transition: transform .5s var(--ease); }
+.rp-item button:hover img { transform: scale(1.04); }
+.rp-cap { margin-top: 8px; padding-inline: 4px; font-size: 13px; line-height: 1.5; color: var(--ink-2); }
+.rp-note { margin-top: 12px; text-align: center; font-size: 13px; color: var(--muted); }
+.lightbox-real img { background: none; }
+@media (max-width: 640px) {
+  .rp-title { font-size: 26px; }
+  .rp-wall { columns: 2; column-gap: 10px; }
+  .rp-item { margin-bottom: 14px; }
+  .rp-item button { border-radius: 14px; }
+  .rp-cap { font-size: 12px; }
+  .rp-filters { flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; scroll-padding-inline: var(--gutter); margin-inline: calc(var(--gutter) * -1); padding-inline: var(--gutter); scrollbar-width: none; }
+  .rp-filters::-webkit-scrollbar { display: none; }
+  .rp-filters button { white-space: nowrap; }
+}
+
+/* ---------- 實拍：首頁周邊區下方的實拍小圖列 ---------- */
+.ge-real { max-width: 1134px; margin: clamp(24px, 3vw, 36px) auto 0; }
+.ge-real-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 14px; padding-inline: 4px; }
+.ge-real-title { font-family: var(--font-title); font-size: 20px; font-weight: 700; color: var(--navy); }
+.ge-real-more { display: inline-flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 700; color: var(--navy); padding: 8px 0; }
+.ge-real-strip { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px; }
+.ge-real-strip a { display: block; aspect-ratio: 1; border-radius: 18px; overflow: hidden; background: var(--beige-200); }
+.ge-real-strip img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s var(--ease); }
+.ge-real-strip a:hover img { transform: scale(1.05); }
+@media (max-width: 960px) {
+  .ge-real-strip { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--gutter); margin-inline: calc(var(--gutter) * -1); padding-inline: var(--gutter); scrollbar-width: none; gap: 10px; }
+  .ge-real-strip::-webkit-scrollbar { display: none; }
+  .ge-real-strip li { flex: 0 0 38%; scroll-snap-align: start; }
+  .ge-real-strip a { border-radius: 14px; }
+}

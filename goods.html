@@ -163,7 +163,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=196" />
+  <link rel="stylesheet" href="styles.css?v=197" />
   <link rel="stylesheet" href="hig-refresh.css?v=27" />
 </head>
 <body class="page-goods">
@@ -241,6 +241,7 @@
           <a href="#frame"><span class="gp-tab-art"><img src="assets/goods/frame-art.webp" alt="" aria-hidden="true" width="245" height="242" draggable="false" /></span><b>實木相框</b></a>
           <a href="#tee"><span class="gp-tab-art"><img src="assets/goods/tee-icon.webp" alt="" aria-hidden="true" width="428" height="267" draggable="false" /></span><b>紀念 T</b></a>
         </nav>
+        <p class="gp-real-jump reveal"><a href="#real">想先看做好的樣子？<b>看客人訂製實拍</b> <i class="arrow"></i></a></p>
       </div>
     </section>
 
@@ -334,6 +335,8 @@
           <div class="gp-media reveal">
             <figure class="gp-photo gp-slider" aria-roledescription="carousel" aria-label="紀念 T 恤照片">
               <div class="gp-slides">
+                <img src="assets/real/navy-cat-back-field.webp" alt="實拍：深藍大學 T 背面印 CUTE CAT 全家福，客人穿著站在田野邊" width="1600" height="969" loading="lazy" />
+                <img src="assets/real/grey-star-back.webp" alt="實拍：麻灰長袖背面直噴星星造型 Cute Family 全家福" width="1600" height="1105" loading="lazy" />
                 <img src="assets/goods/tee-print-effect.webp" alt="直噴效果：麻灰長袖紀念 T 恤正面印小女孩 Q 版頭像，反面印星星造型的 Cute Family 全家福插畫" width="1315" height="741" loading="lazy" />
                 <img src="assets/goods/tee-print-closeup.webp" alt="直噴近照：T 恤上小女孩頭像與星星全家福插畫的印刷細節，以及 Printstar 衣領標籤" width="1315" height="741" loading="lazy" />
                 <img src="assets/goods/tee-photo.webp" alt="多款顏色的素面 T 恤" width="1600" height="900" loading="lazy" />
@@ -413,6 +416,40 @@
             </div>
           </div>
         </div>
+      </div>
+    </section>
+
+    <!-- ============ 客人訂製實拍牆 ============ -->
+    <section class="rp section" id="real" aria-labelledby="real-title">
+      <div class="container">
+        <header class="rp-head reveal">
+          <p class="rp-eyebrow" lang="en">REAL PHOTOS</p>
+          <h2 class="rp-title" id="real-title">客人訂製實拍</h2>
+          <p class="rp-desc">每一件都是客人的專屬插畫，<span class="nowrap">印好、穿上、帶出門的真實樣子。</span></p>
+        </header>
+        <ul class="rp-filters reveal" role="tablist" aria-label="實拍分類">
+          <li><button type="button" class="is-active" data-rp="all" role="tab" aria-selected="true">全部</button></li>
+          <li><button type="button" data-rp="tee" role="tab" aria-selected="false">T 恤</button></li>
+          <li><button type="button" data-rp="sweat" role="tab" aria-selected="false">大學 T</button></li>
+          <li><button type="button" data-rp="bag" role="tab" aria-selected="false">帆布袋</button></li>
+        </ul>
+        <ul class="rp-wall">
+            <li class="rp-item" data-cat="sweat"><button type="button" data-full="assets/real/navy-cat-sunset.webp" aria-label="放大看：轉印・深藍大學T｜背面全家福"><img src="assets/real/navy-cat-sunset-s.webp" alt="夕陽下的背影，深藍大學T背面印著CUTE CAT一家人與兩隻貓咪" width="659" height="720" loading="lazy" /></button><p class="rp-cap">轉印・深藍大學T｜背面全家福</p></li>
+            <li class="rp-item" data-cat="tee"><button type="button" data-full="assets/real/grey-star-back.webp" aria-label="放大看：直噴・麻灰長袖｜背面星星全家福"><img src="assets/real/grey-star-back-s.webp" alt="麻灰長袖T恤背面，黃色星星裡是Cute Family大家族插畫" width="720" height="497" loading="lazy" /></button><p class="rp-cap">直噴・麻灰長袖｜背面星星全家福</p></li>
+            <li class="rp-item" data-cat="tee"><button type="button" data-full="assets/real/line-dog-close.webp" aria-label="放大看：麻灰短袖｜單色線稿全家福"><img src="assets/real/line-dog-close-s.webp" alt="麻灰短袖T恤印著咖啡色線稿，一家人騎著狗狗" width="629" height="720" loading="lazy" /></button><p class="rp-cap">麻灰短袖｜單色線稿全家福</p></li>
+            <li class="rp-item" data-cat="bag"><button type="button" data-full="assets/real/bag-line-book.webp" aria-label="放大看：帆布袋｜單色線稿小圖"><img src="assets/real/bag-line-book-s.webp" alt="米色帆布袋印著小小的咖啡色線稿插畫，袋口有押扣" width="713" height="720" loading="lazy" /></button><p class="rp-cap">帆布袋｜單色線稿小圖</p></li>
+            <li class="rp-item" data-cat="tee"><button type="button" data-full="assets/real/grey-girl-close.webp" aria-label="放大看：直噴・麻灰長袖｜正面頭像近照"><img src="assets/real/grey-girl-close-s.webp" alt="麻灰長袖T恤胸前印著長髮小女孩Q版頭像" width="720" height="669" loading="lazy" /></button><p class="rp-cap">直噴・麻灰長袖｜正面頭像近照</p></li>
+            <li class="rp-item" data-cat="sweat"><button type="button" data-full="assets/real/beige-sweat-art.webp" aria-label="放大看：米白大學T｜彩色插畫"><img src="assets/real/beige-sweat-art-s.webp" alt="米白大學T上印著彩色人物與英文字的插畫" width="540" height="720" loading="lazy" /></button><p class="rp-cap">米白大學T｜彩色插畫</p></li>
+            <li class="rp-item" data-cat="sweat"><button type="button" data-full="assets/real/navy-cat-front.webp" aria-label="放大看：轉印・深藍大學T｜左胸小圖"><img src="assets/real/navy-cat-front-s.webp" alt="實穿照：深藍大學T左胸印兩隻貓咪小圖" width="720" height="452" loading="lazy" /></button><p class="rp-cap">轉印・深藍大學T｜左胸小圖</p></li>
+            <li class="rp-item" data-cat="tee"><button type="button" data-full="assets/real/grey-star-close.webp" aria-label="放大看：直噴・麻灰長袖｜全家福近照"><img src="assets/real/grey-star-close-s.webp" alt="星星造型全家福插畫的直噴印刷近照" width="540" height="720" loading="lazy" /></button><p class="rp-cap">直噴・麻灰長袖｜全家福近照</p></li>
+            <li class="rp-item" data-cat="tee"><button type="button" data-full="assets/real/line-dog-flat.webp" aria-label="放大看：麻灰短袖｜單色線稿平放"><img src="assets/real/line-dog-flat-s.webp" alt="麻灰短袖T恤平放，胸前是咖啡色線稿全家福騎狗狗" width="580" height="720" loading="lazy" /></button><p class="rp-cap">麻灰短袖｜單色線稿平放</p></li>
+            <li class="rp-item" data-cat="sweat"><button type="button" data-full="assets/real/navy-cat-back-field.webp" aria-label="放大看：轉印・深藍大學T｜背面實穿"><img src="assets/real/navy-cat-back-field-s.webp" alt="實穿照：深藍大學T背面印CUTE CAT全家福，背景是田野" width="720" height="436" loading="lazy" /></button><p class="rp-cap">轉印・深藍大學T｜背面實穿</p></li>
+            <li class="rp-item" data-cat="tee"><button type="button" data-full="assets/real/grey-girl-front.webp" aria-label="放大看：直噴・麻灰長袖｜正面"><img src="assets/real/grey-girl-front-s.webp" alt="麻灰長袖T恤正面，左胸印著小女孩Q版頭像" width="660" height="720" loading="lazy" /></button><p class="rp-cap">直噴・麻灰長袖｜正面</p></li>
+            <li class="rp-item" data-cat="bag"><button type="button" data-full="assets/real/bag-line-flat.webp" aria-label="放大看：帆布袋｜線稿近照"><img src="assets/real/bag-line-flat-s.webp" alt="米色帆布袋上的咖啡色線稿小圖近照" width="720" height="700" loading="lazy" /></button><p class="rp-cap">帆布袋｜線稿近照</p></li>
+            <li class="rp-item" data-cat="tee"><button type="button" data-full="assets/real/line-dog-folded.webp" aria-label="放大看：麻灰短袖｜摺好的樣子"><img src="assets/real/line-dog-folded-s.webp" alt="摺好的麻灰短袖T恤，露出咖啡色線稿全家福" width="630" height="720" loading="lazy" /></button><p class="rp-cap">麻灰短袖｜摺好的樣子</p></li>
+            <li class="rp-item" data-cat="sweat"><button type="button" data-full="assets/real/navy-cat-back-close.webp" aria-label="放大看：轉印・深藍大學T｜背面近照"><img src="assets/real/navy-cat-back-close-s.webp" alt="深藍大學T背面CUTE CAT全家福插畫近照" width="598" height="720" loading="lazy" /></button><p class="rp-cap">轉印・深藍大學T｜背面近照</p></li>
+        </ul>
+        <p class="rp-note">點照片可以放大看印刷細節。<span class="nowrap">實際顏色依螢幕顯示略有差異。</span></p>
       </div>
     </section>
 
@@ -511,6 +548,14 @@
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 14l6-6 6 6"/></svg>
   </button>
 
-  <script src="main.js?v=95" defer></script>
+  <div class="lightbox lightbox-real" id="lightbox" hidden aria-modal="true" role="dialog" aria-label="實拍大圖">
+    <button class="lb-close" aria-label="關閉">×</button>
+    <button class="lb-prev" aria-label="上一張">‹</button>
+    <figure><img alt="" /></figure>
+    <button class="lb-next" aria-label="下一張">›</button>
+    <p class="lb-count"></p>
+  </div>
+
+  <script src="main.js?v=96" defer></script>
 </body>
 </html>
