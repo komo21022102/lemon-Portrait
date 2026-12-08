@@ -1941,3 +1941,7 @@ ul, ol { list-style: none; }
   .ge-real-strip li { flex: 0 0 38%; scroll-snap-align: start; }
   .ge-real-strip a { border-radius: 14px; }
 }
+
+/* ---------- 首頁：FB 好評下方的 LINE 好評輪播（較矮版） ---------- */
+.review-grid-home { margin-top: clamp(28px, 4vw, 44px); }
+.review-slider-compact .gp-slides { aspect-ratio: auto; height: 400px; }
