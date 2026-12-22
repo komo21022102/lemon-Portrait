@@ -533,3 +533,5 @@ body { padding-top: 105px; }
 @media (min-width: 861px) { .at-gallery:has(.at-main) { position: sticky; top: 96px; align-self: start; } }
 .at-free { margin: 8px 0 0; font-size: 15px; letter-spacing: .04em; color: #1d3453; }
 .at-free b { margin-left: 6px; font-weight: 500; letter-spacing: .08em; }
+.at-view { position: absolute; left: 18px; top: 14px; font-size: 13px; letter-spacing: .08em; color: #6f6f6c; }
+.at-detail:has(.at-thumb.is-active):not(:has(li:first-child > .at-thumb.is-active)) .at-view { display: none; }
