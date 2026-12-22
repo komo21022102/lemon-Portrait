@@ -517,7 +517,7 @@ body { padding-top: 105px; }
 .at-shots > p { margin: 0 0 8px; font-size: 13.5px; color: var(--muted); }
 .at-thumbs { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 8px; margin: 0; padding: 0; list-style: none; }
 .at-thumb { display: block; width: 100%; padding: 0; border: 0; background: #f4f4f3; cursor: zoom-in; overflow: hidden; }
-.at-thumb.is-active { box-shadow: 0 0 0 1.5px #333; }
+.at-thumb.is-active { outline: 2px solid #333; outline-offset: -2px; }
 .at-thumb img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; transition: opacity .25s; }
 .at-thumb:hover img { opacity: .82; }
 .at-thumb:focus-visible { outline: 2px solid #333; outline-offset: 2px; }
@@ -538,3 +538,6 @@ body { padding-top: 105px; }
 .at-gallery { position: relative; }
 @media (min-width: 861px) { .at-gallery:has(.at-main) { position: sticky; } }
 @media (max-width: 600px) { .at-view { left: 11px; top: 6px; font-size: 11.5px; letter-spacing: .04em; } }
+.at-main-wide img { aspect-ratio: 1200 / 1107; }
+.at-main img[src*="dream-art"], .at-thumb img[src*="dream-tee"] { object-fit: contain; }
+.at-shots > .at-shots-note { margin: 8px 0 0; font-size: 12px; }

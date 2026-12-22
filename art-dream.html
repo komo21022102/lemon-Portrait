@@ -68,7 +68,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css?v=202" />
   <link rel="stylesheet" href="hig-refresh.css?v=27" />
-  <link rel="stylesheet" href="minimal.css?v=33" />
+  <link rel="stylesheet" href="minimal.css?v=35" />
 </head>
 <body class="page-goods page-art">
   <a class="skip-link" href="#main">跳到主要內容</a>
@@ -132,8 +132,7 @@
         <nav class="crumbs" aria-label="麵包屑"><a href="index.html">首頁</a><span aria-hidden="true">›</span><a href="art.html">藝術 T 恤</a><span aria-hidden="true">›</span><span>《夢想 DREAM》</span></nav>
         <div class="at-detail">
           <div class="at-gallery">
-            <img src="assets/art/dream-tee.webp" alt="黑色短袖 T 恤背面：拱門裡捧著水晶球的女孩，身邊有魚、星星與珊瑚，上方有 Lemon 簽名" width="1200" height="1107" />
-            <span class="at-view">視覺背面呈現</span>
+            <button class="at-main at-main-wide" type="button" aria-label="放大這張照片"><img src="assets/art/dream-tee.webp" alt="黑色短袖 T 恤背面：拱門裡捧著水晶球的女孩，身邊有魚、星星與珊瑚，上方有 Lemon 簽名" width="1200" height="1107" draggable="false" /><span class="at-view">視覺背面呈現</span><span class="at-count" aria-live="polite">1 / 5</span></button>
           </div>
           <div class="at-info">
             <span class="at-status">發行中</span>
@@ -144,6 +143,15 @@
             <p class="at-info-lead">在心裡留一片海洋，讓想像自由地游動。</p>
             <div class="at-opt"><p>顏色</p><ul class="at-swatches"><li class="at-swatch"><i style="background:#1d3453"></i><span>靛藍</span></li><li class="at-swatch"><i style="background:#000"></i><span>黑</span></li><li class="at-swatch"><i style="background:#d4d4d6"></i><span>灰</span></li></ul></div>
             <div class="at-opt"><p>尺寸</p><ul><li>S</li><li>M</li><li>L</li><li>XL</li><li>2XL</li></ul></div>
+            <div class="at-shots"><p>商品細節</p>
+            <ul class="at-thumbs">
+              <li><button class="at-thumb is-active" type="button" data-full="assets/art/dream-tee.webp" aria-label="看大圖：T 恤背面全圖"><img src="assets/art/dream-tee-s.webp" alt="" width="320" height="336" draggable="false" /></button></li>
+              <li><button class="at-thumb" type="button" data-full="assets/art/dream-art.webp?v=2" aria-label="看大圖：《夢想 DREAM》插畫"><img src="assets/art/dream-art-s.webp" alt="" width="320" height="336" draggable="false" /></button></li>
+              <li><button class="at-thumb" type="button" data-full="assets/art/hope-collar.webp" aria-label="看大圖：領口羅紋近看（以靛藍色示意）"><img src="assets/art/hope-collar-s.webp" alt="" width="320" height="336" draggable="false" /></button></li>
+              <li><button class="at-thumb" type="button" data-full="assets/art/hope-shoulder.webp" aria-label="看大圖：肩線車縫近看（以靛藍色示意）"><img src="assets/art/hope-shoulder-s.webp" alt="" width="320" height="336" draggable="false" /></button></li>
+              <li><button class="at-thumb" type="button" data-full="assets/art/hope-hem.webp" aria-label="看大圖：下襬車縫近看（以靛藍色示意）"><img src="assets/art/hope-hem-s.webp" alt="" width="320" height="336" draggable="false" /></button></li>
+            </ul>
+            <p class="at-shots-note">※ 布料細節以靛藍色示意</p></div>
             <a class="btn btn-lime" href="https://line.me/ti/p/~komo2102" target="_blank" rel="noopener" data-line>LINE 詢問購買 <i class="arrow"></i></a>
             <p class="at-info-note">購買與下單，詢問請用LINE私訊，謝謝您：）<br />限本島店到店運送</p>
           </div>
@@ -189,6 +197,14 @@
       </div>
     </section>
   </main>
+
+  <div class="lightbox lightbox-real" id="lightbox" hidden aria-modal="true" role="dialog" aria-label="商品細節大圖">
+    <button class="lb-close" aria-label="關閉">×</button>
+    <button class="lb-prev" aria-label="上一張">‹</button>
+    <figure><img alt="" /></figure>
+    <button class="lb-next" aria-label="下一張">›</button>
+    <p class="lb-count"></p>
+  </div>
 
   <!-- ============ Footer ============ -->
   <footer class="site-footer">
