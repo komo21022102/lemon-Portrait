@@ -560,3 +560,6 @@ body { padding-top: 105px; }
 .calc-actions .calc-download-btn { background: var(--logo-green); color: #222; }
 .calc-actions .calc-download-btn .arrow { width: 22px; flex: none; }
 @media (hover: hover) { .calc-actions .calc-download-btn:hover { background: #333; color: #fff; } }
+/* 「帶入預填表單」：白底、灰黑線框、黑字 */
+.calc-actions .calc-fill-btn { background: #fff; color: #222; border: 1.5px solid #333 !important; }
+@media (hover: hover) { .calc-actions .calc-fill-btn:hover { background: #333; color: #fff; } }
