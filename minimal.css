@@ -578,3 +578,16 @@ body { padding-top: 105px; }
 .review-post .review-meta svg { width: 16px; height: 16px; fill: #1877f2; }
 @media (max-width: 760px) { .review-posts-sec { padding-top: 14px; } .review-posts { grid-template-columns: 1fr; gap: 14px; } .review-post-body { padding: 20px; } }
 .review-post .review-text::before { font-family: Georgia, "Times New Roman", serif; letter-spacing: 0; text-indent: 0; }
+/* 橫式卡片：圖左文右，降低高度 */
+.review-post { flex-direction: row; align-items: stretch; }
+.review-post > img { flex: none; width: 42%; height: auto; min-height: 100%; }
+.review-post-body { min-width: 0; padding: 22px 24px 18px; }
+.review-post .review-text { font-size: 14.5px; line-height: 1.85; margin-bottom: 14px; }
+.review-post .review-text::before { font-size: 36px; margin-bottom: 0; }
+@media (max-width: 760px) {
+  .review-post-body { padding: 14px 14px 12px; }
+  .review-post .review-text { font-size: 13.5px; line-height: 1.75; margin-bottom: 10px; }
+  .review-post .review-text::before { font-size: 28px; }
+  .review-post .review-meta { font-size: 12px; padding-top: 10px; }
+}
+.review-post > img[src*="longxi"] { object-position: left center; }
