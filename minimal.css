@@ -535,3 +535,6 @@ body { padding-top: 105px; }
 .at-free b { margin-left: 6px; font-weight: 500; letter-spacing: .08em; }
 .at-view { position: absolute; left: 18px; top: 14px; font-size: 13px; letter-spacing: .08em; color: #6f6f6c; }
 .at-detail:has(.at-thumb.is-active):not(:has(li:first-child > .at-thumb.is-active)) .at-view { display: none; }
+.at-gallery { position: relative; }
+@media (min-width: 861px) { .at-gallery:has(.at-main) { position: sticky; } }
+@media (max-width: 600px) { .at-view { left: 11px; top: 6px; font-size: 11.5px; letter-spacing: .04em; } }
