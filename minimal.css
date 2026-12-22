@@ -262,3 +262,23 @@ b, strong { font-weight: 500; }
 .fb-review-home .container > *, .review-grid, .review-grid > *, .review-carousel { min-width: 0; max-width: 100%; }
 .review-grid, .review-grid-home { grid-template-columns: minmax(0, 1fr); }
 main { overflow-x: clip; }
+
+/* ---------- 按鈕：全部深色，滑過變 logo 綠（#cced1e） ---------- */
+:root { --logo-green: #cced1e; }
+.btn, .btn-lime, .btn-navy, .btn-outline-navy, .pill, .pill-outline, .pill-lime, .pill-navy, .header-pills .pill-outline {
+  --bg: #333; --fg: #fff; background: #333; border: 1px solid #333; color: #fff;
+}
+.btn:active, .pill:active { background: var(--logo-green); border-color: var(--logo-green) !important; color: #222; opacity: 1; }
+@media (hover: hover) {
+  .btn:hover, .btn-lime:hover, .btn-navy:hover, .btn-outline-navy:hover, .pill:hover, .pill-outline:hover, .pill-lime:hover, .pill-navy:hover, .header-pills .pill-outline:hover, .header-pills .pill:hover {
+    background: var(--logo-green); border-color: var(--logo-green) !important; color: #222;
+  }
+  .footer-ico:hover, .to-top:hover, .gp-arrow:hover, .stepper button:hover, .of-step button:hover { background: var(--logo-green); border-color: var(--logo-green); color: #222; }
+}
+.at-home-title { margin-top: 0; }
+.at-home-next { grid-template-columns: minmax(120px, 38%) 1fr; gap: 24px; align-items: center; }
+.at-home-next img { width: 100%; height: auto; }
+.at-home-next b { font-size: 15.5px; letter-spacing: .08em; }
+.at-home-next small { display: block; margin-top: 8px; font-size: 13px; line-height: 2; }
+.at-en { font-style: italic; letter-spacing: .04em; color: var(--muted); }
+.at-home-next .at-en { display: block; margin-top: 6px; }
