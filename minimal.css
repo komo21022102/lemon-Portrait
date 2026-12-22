@@ -511,3 +511,23 @@ body { padding-top: 105px; }
 .pr-intro { margin-bottom: 4px; }
 @media (max-width: 760px) { .plans.plans-clean { margin-inline: 0; } .ph-art { width: 96px; margin: -12px -14px 0 0; } }
 .news-card { border: 1.6px solid #1d3453; }
+
+/* 藝術 T 恤：尺寸下方的商品細節縮圖列（點選放大） */
+.at-shots { margin: 24px 0 0; }
+.at-shots > p { margin: 0 0 8px; font-size: 13.5px; color: var(--muted); }
+.at-thumbs { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 8px; margin: 0; padding: 0; list-style: none; }
+.at-thumb { display: block; width: 100%; padding: 0; border: 0; background: #f4f4f3; cursor: zoom-in; overflow: hidden; }
+.at-thumb.is-active { box-shadow: 0 0 0 1.5px #333; }
+.at-thumb img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; transition: opacity .25s; }
+.at-thumb:hover img { opacity: .82; }
+.at-thumb:focus-visible { outline: 2px solid #333; outline-offset: 2px; }
+@media (max-width: 600px) {
+  .at-thumbs { display: flex; overflow-x: auto; margin-right: calc(50% - 50vw); padding: 3px 20px 8px 0; scroll-snap-type: x proximity; scrollbar-width: none; }
+  .at-thumbs::-webkit-scrollbar { display: none; }
+  .at-thumbs li { flex: 0 0 76px; scroll-snap-align: start; }
+}
+.at-main { position: relative; display: block; width: 100%; padding: 0; border: 0; background: #f4f4f3; cursor: zoom-in; }
+.at-main img { display: block; width: 100%; height: auto; aspect-ratio: 1100 / 1150; object-fit: cover; }
+.at-main:focus-visible { outline: 2px solid #333; outline-offset: 2px; }
+.at-count { position: absolute; left: 50%; bottom: 20px; transform: translateX(-50%); padding: 4px 12px; background: rgba(70,70,70,.55); color: #fff; font-size: 14px; letter-spacing: .06em; }
+@media (min-width: 861px) { .at-gallery:has(.at-main) { position: sticky; top: 96px; align-self: start; } }

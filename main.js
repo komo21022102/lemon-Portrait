@@ -259,6 +259,24 @@
       openLB(list, list.indexOf(real.dataset.full));
       return;
     }
+    const thumb = e.target.closest('.at-thumb[data-full]');
+    if (thumb) {
+      const thumbs = $$('.at-thumb[data-full]');
+      const main = $('.at-main');
+      const i = thumbs.indexOf(thumb);
+      thumbs.forEach((b) => b.classList.toggle('is-active', b === thumb));
+      $('img', main).src = thumb.dataset.full;
+      $('img', main).alt = thumb.getAttribute('aria-label').replace('看大圖：', '');
+      $('.at-count', main).textContent = `${i + 1} / ${thumbs.length}`;
+      // 單欄版面大圖在畫面外，直接開大圖瀏覽
+      if (matchMedia('(max-width: 860px)').matches) openLB(thumbs.map((b) => b.dataset.full), i);
+      return;
+    }
+    if (e.target.closest('.at-main')) {
+      const thumbs = $$('.at-thumb[data-full]');
+      openLB(thumbs.map((b) => b.dataset.full), thumbs.findIndex((b) => b.classList.contains('is-active')));
+      return;
+    }
     const fam = e.target.closest('.f-card[data-full]');
     if (fam) {
       const list = $$('.f-card[data-full]').map((c) => c.dataset.full);
