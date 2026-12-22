@@ -415,3 +415,7 @@ main { overflow-x: clip; }
 .site-header { position: fixed; top: 0; left: 0; right: 0; }
 body { padding-top: 105px; }
 @media (max-width: 960px) { body { padding-top: calc(69px + env(safe-area-inset-top, 0px)); } }
+
+.at-list, .at-list li { border: 0; }
+.at-list li { padding-block: 7px; }
+.at-info-note { line-height: 2; }
