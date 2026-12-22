@@ -99,20 +99,23 @@
   /* ---------- Header: shrink, hide on scroll down, scrollspy ---------- */
   const header = $('.site-header');
   const toTop = $('.to-top');
-  let lastY = scrollY;
+  let lastY = Math.max(0, scrollY);
+  let dir = 0, turnY = lastY;      // turnY：最近一次改變捲動方向的位置
   let ticking = false;
   const onScroll = () => {
-    const y = scrollY;
-    header.classList.toggle('is-scrolled', y > 40);
-    const menuOpen = document.body.classList.contains('menu-open');
-    // 往下滑收起、往上滑出現（只在累積位移超過 6px 才切換，避免慢慢滑時忽隱忽現）
-    const hideAfter = innerWidth <= 960 ? 120 : 600;
-    const dy = y - lastY;
-    if (menuOpen || y < hideAfter) header.classList.remove('is-hidden');
-    else if (dy > 6) header.classList.add('is-hidden');
-    else if (dy < -6) header.classList.remove('is-hidden');
+    const maxY = document.documentElement.scrollHeight - innerHeight;
+    const y = Math.min(Math.max(0, scrollY), Math.max(0, maxY));   // 忽略 iOS 頂端／底端的回彈
+    // 縮小與還原用不同的門檻，停在邊界時才不會來回切換
+    if (y > 60) header.classList.add('is-scrolled');
+    else if (y < 20) header.classList.remove('is-scrolled');
+    const d = Math.sign(y - lastY);
+    if (d && d !== dir) { dir = d; turnY = lastY; }
+    // 只有手機、平板往下滑會收起；同方向連續滑超過 24px 才切換。桌機固定顯示
+    if (innerWidth > 960 || y < 120 || document.body.classList.contains('menu-open')) header.classList.remove('is-hidden');
+    else if (dir > 0 && y - turnY > 24) header.classList.add('is-hidden');
+    else if (dir < 0 && turnY - y > 24) header.classList.remove('is-hidden');
     toTop.classList.toggle('is-show', y > 900);
-    if (Math.abs(dy) > 6 || y < hideAfter) lastY = y;
+    lastY = y;
     ticking = false;
   };
   addEventListener('scroll', () => { if (!ticking) { requestAnimationFrame(onScroll); ticking = true; } }, { passive: true });

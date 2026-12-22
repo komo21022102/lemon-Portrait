@@ -410,3 +410,8 @@ main { overflow-x: clip; }
 .at-art img { pointer-events: none; }
 .at-art::after { content: ""; position: absolute; inset: 0; }
 @media print { .at-art img { display: none; } }
+
+/* ---------- 導覽列：脫離版面流，縮小時不再推動頁面（原本會造成來回晃動） ---------- */
+.site-header { position: fixed; top: 0; left: 0; right: 0; }
+body { padding-top: 105px; }
+@media (max-width: 960px) { body { padding-top: calc(69px + env(safe-area-inset-top, 0px)); } }
