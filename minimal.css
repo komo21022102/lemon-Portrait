@@ -344,3 +344,7 @@ main { overflow-x: clip; }
 .at-strip .at-home-next img { background: none; max-width: 340px; justify-self: center; transition: opacity .3s; }
 .at-strip .at-home-next:hover img { opacity: .82; }
 .at-strip .at-home-next b { font-size: 16.5px; }
+
+/* 周邊商品與客人訂製實拍：分成兩塊 */
+.ge-card { padding-bottom: 0; }
+.ge-real { margin-top: clamp(64px, 7.5vw, 104px); padding-top: 0; }
