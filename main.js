@@ -347,7 +347,7 @@
      價格改這裡：單件價寫在 index.html 的 data-price；套組折扣規則在 dealFor() */
   const calc = $('#calc');
   if (calc) {
-    const DOUBLE = 60, SHIP = 60, FREE_SHIP_MIN = 5, FREE_SHIP_TEE = 6, RUSH_RATE = 0.2; // 雙面 +$60／件；零錢包・帆布包・相框合計 5 件以上免運，T 恤 6 件以上免運
+    const DOUBLE = 60, SHIP = 60, FREE_SHIP_MIN = 5, FREE_SHIP_TEE = 1, RUSH_RATE = 0.2; // 雙面 +$60／件；零錢包・帆布包・相框合計 5 件以上免運；訂單含 T 恤（1 件起）整筆免運
     const money = (n) => '$' + n.toLocaleString('en-US');
     const rows = $$('.calc-row[data-price]', calc);
     // PLAN A 彩色：1 人 $600、2 人 $1,200、3 人 $1,500、第 4 人起每位（人物或毛孩）+$400
@@ -488,7 +488,7 @@
         if (q.double && q.teeN) B.push([`${goodsMode ? 'T 恤' : ''}升級雙面印製 ${q.teeN} 件`, `${money(DOUBLE)} × ${q.teeN}`, money(DOUBLE * q.teeN)]);
         if (q.deal.off) B.push([q.deal.name, '套組優惠', '−' + money(q.deal.off)]);
         if (q.rush) B.push(['衣服印刷急件費', '+20%，加急件減 3 個工作天', '+' + money(q.rushFee)]);
-        B.push(['店到店運費', q.freeShip ? (q.deal.freeShip ? '大家族價免運' : q.teeN >= FREE_SHIP_TEE ? 'T 恤 6 件以上免運' : '周邊 5 件以上免運') : '本島一般超商店到店', q.freeShip ? '免運' : money(q.ship)]);
+        B.push(['店到店運費', q.freeShip ? (q.deal.freeShip ? '大家族價免運' : q.teeN >= FREE_SHIP_TEE ? 'T 恤免運（本島 7-11 店到店）' : '周邊 5 件以上免運') : '本島一般超商店到店', q.freeShip ? '免運' : money(q.ship)]);
       }
 
       const W = 1080, P = 72, CW = W - P * 2;
