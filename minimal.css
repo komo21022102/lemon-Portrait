@@ -404,3 +404,9 @@ main { overflow-x: clip; }
   .at-specs .at-swatches { gap: 12px 16px; }
   .at-specs .at-swatch i { width: 36px; height: 36px; }
 }
+
+/* ---------- 插畫保護：滑鼠與長按碰不到圖片本身，列印時不輸出 ---------- */
+.at-art { position: relative; margin: 0; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+.at-art img { pointer-events: none; }
+.at-art::after { content: ""; position: absolute; inset: 0; }
+@media print { .at-art img { display: none; } }

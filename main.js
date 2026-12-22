@@ -679,7 +679,7 @@
   });
 
   /* ---------- Image protection: no right-click / drag on illustrations ---------- */
-  const isProtected = (t) => t instanceof Element && !t.closest('.calc-quote') && (t.tagName === 'IMG' || t.closest('.w-item, .f-card, .hero-stage, .lightbox figure'));
+  const isProtected = (t) => t instanceof Element && !t.closest('.calc-quote') && (t.tagName === 'IMG' || t.closest('.w-item, .f-card, .hero-stage, .lightbox figure, .at-art'));
   document.addEventListener('contextmenu', (e) => { if (isProtected(e.target)) e.preventDefault(); });
   document.addEventListener('dragstart', (e) => { if (isProtected(e.target)) e.preventDefault(); });
   $$('img').forEach((img) => img.setAttribute('draggable', 'false'));
