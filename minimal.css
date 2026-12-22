@@ -541,3 +541,7 @@ body { padding-top: 105px; }
 .at-main-wide img { aspect-ratio: 1200 / 1107; }
 .at-main img[src*="dream-art"], .at-thumb img[src*="dream-tee"] { object-fit: contain; }
 .at-shots > .at-shots-note { margin: 8px 0 0; font-size: 12px; }
+
+/* 首頁周邊四格：圖片區高度減半，插圖大小盡量維持 */
+.ge-art { aspect-ratio: 2 / 1; }
+.ge-art img { max-height: 78%; }
