@@ -591,3 +591,7 @@ body { padding-top: 105px; }
   .review-post .review-meta { font-size: 12px; padding-top: 10px; }
 }
 .review-post > img[src*="longxi"] { object-position: left center; }
+
+/* 頁尾 CTA「看客製化服務」：白底、灰黑線框、黑字 */
+.story-cta-actions .btn-navy { background: #fff; color: #222; border: 1.5px solid #333 !important; }
+@media (hover: hover) { .story-cta-actions .btn-navy:hover { background: #333; color: #fff; } }
