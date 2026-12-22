@@ -510,3 +510,4 @@ body { padding-top: 105px; }
 .ph-art { width: 118px; margin: -14px -16px 0 0; }
 .pr-intro { margin-bottom: 4px; }
 @media (max-width: 760px) { .plans.plans-clean { margin-inline: 0; } .ph-art { width: 96px; margin: -12px -14px 0 0; } }
+.news-card { border: 1.6px solid #1d3453; }
