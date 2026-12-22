@@ -419,3 +419,7 @@ body { padding-top: 105px; }
 .at-list, .at-list li { border: 0; }
 .at-list li { padding-block: 7px; }
 .at-info-note { line-height: 2; }
+
+/* 只有兩件商品時：放大並置中 */
+.at-cards:has(> li:nth-child(2):last-child) { grid-template-columns: repeat(2, minmax(0, 340px)); justify-content: center; gap: 28px clamp(14px, 5vw, 64px); }
+.at-cards:has(> li:nth-child(2):last-child) .at-card-name { min-height: 0; }
