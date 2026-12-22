@@ -563,3 +563,6 @@ body { padding-top: 105px; }
 /* 「帶入預填表單」：白底、灰黑線框、黑字 */
 .calc-actions .calc-fill-btn { background: #fff; color: #222; border: 1.5px solid #333 !important; }
 @media (hover: hover) { .calc-actions .calc-fill-btn:hover { background: #333; color: #fff; } }
+
+/* 首頁輪播：藝術 T 恤 */
+.hs.art-tee { width: auto; max-width: min(62%, 440px); max-height: 82%; }
