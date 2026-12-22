@@ -285,3 +285,53 @@ main { overflow-x: clip; }
 /* 外框透明，讓底色一路鋪滿到邊緣，變色時不留深色線 */
 .btn, .btn-lime, .btn-navy, .btn-outline-navy, .pill, .pill-outline, .pill-lime, .pill-navy, .header-pills .pill-outline,
 .btn:hover, .pill:hover, .btn:active, .pill:active { border-color: transparent !important; }
+
+/* ---------- 設計服務按鈕：logo 綠，滑過變深色 ---------- */
+.pill-face { width: 24px; height: auto; flex: none; }
+.pill, .pill-outline, .header-pills .pill-outline { background: var(--logo-green); color: #222; font-weight: 500; }
+@media (hover: hover) {
+  .pill:hover, .pill-outline:hover, .header-pills .pill:hover, .header-pills .pill-outline:hover { background: #333; color: #fff; }
+  .pill:hover .pill-face { filter: invert(1); }
+}
+
+/* ---------- 按鈕與上方內容的距離 ---------- */
+.ge-card > .btn { margin-top: clamp(36px, 4vw, 52px); }
+.ge-card { padding-bottom: 8px; }
+
+/* ---------- 簡單透明：圖片高度約減半 ---------- */
+@media (min-width: 761px) {
+  .pstep-media { aspect-ratio: auto; height: 190px; transition: none; }
+  .pstep-media .pstep-img { height: 100%; aspect-ratio: auto; object-position: 50% 42%; }
+  .pstep-media .pstep-img-art { padding: 10px 0; object-position: center; background: #f7f7f6; mix-blend-mode: multiply; }
+}
+.pstep:hover .pstep-media { transform: none; }
+
+/* ---------- 設計費用：極淺灰底、無邊框；框改成綠色底線 ---------- */
+.plan, .plan#price-a, .plan#price-b { background: #f8f8f7; border: 0; }
+.plans .plan-name-box, .plans .tag, .plans .plan-list b.hot-title .tag, .method-btn {
+  border: 0 !important; border-radius: 0 !important; background: none; color: #333; height: auto; min-height: 0; line-height: 1.5;
+  padding: 0 1px 2px !important; box-shadow: inset 0 -3px 0 var(--logo-green);
+}
+.plans .plan-name-box { margin-left: .5em; }
+.plans .tag { font-size: 12.5px !important; margin-left: 8px; }
+.method-btn { padding-block: 6px 5px !important; }
+.method-btn:hover, .method-btn:focus-visible { background: var(--logo-green); color: #222; }
+.plan-notice { border: 0; border-top: 1px solid #dededb; background: none; }
+.plans .plan-notice summary { padding-inline: 0; }
+.notice-title { box-shadow: inset 0 -3px 0 var(--logo-green); padding-bottom: 2px; }
+.pb-tabs { background: none; padding: 0; border-bottom: 1px solid #dededb; }
+.pb-tabs button { white-space: nowrap; font-weight: 400; }
+.pb-tabs button[aria-selected="true"] { background: none; box-shadow: inset 0 -3px 0 var(--logo-green); font-weight: 500; }
+@media (min-width: 761px) and (max-width: 1180px) { .pb-tabs .pb-ico { display: none; } }
+
+/* ---------- 預填表單：螢光綠按鈕 ---------- */
+.order-box { border: 0; background: #f8f8f7; }
+.order-box summary { background: var(--logo-green); color: #222; font-weight: 500; transition: background-color .25s, color .25s; }
+.order-box summary small { color: #444; font-weight: 400; }
+.order-box summary .q-icon::before, .order-box summary .q-icon::after { background: #222 !important; }
+@media (hover: hover) {
+  .order-box summary:hover, .order-box summary:hover small { background: #333; color: #fff; }
+  .order-box summary:hover .q-icon::before, .order-box summary:hover .q-icon::after { background: #fff !important; }
+}
+.order-box .order-form { border-top: 0; background: none; }
+.plans .plan-list .amt { background: none !important; padding-inline: 0 !important; border-radius: 0; }
