@@ -317,3 +317,27 @@
 .ds-price-list b { font-family: var(--font-en); font-size: 17px; color: #2d4970; white-space: nowrap; }
 .ds-price-list small { font-size: 12.5px; color: var(--muted); white-space: nowrap; }
 .ds-price-note { margin-top: 4px; font-size: 12.5px; color: #ac7f5e; text-align: right; }
+/* 網站設計：分項報價 */
+.ds-quote { margin-top: 14px; padding: 4px 4px 2px; }
+.ds-quote-head { display: grid; gap: 4px; padding-bottom: 12px; border-bottom: 1px solid #ece6de; }
+.ds-quote-head b { font-size: 16.5px; color: #2b2b2b; }
+.ds-quote-head small { font-size: 13px; color: var(--muted); }
+.ds-quote-items { display: grid; gap: 0; padding: 6px 0; border-bottom: 1px solid #ece6de; }
+.ds-quote-items li { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding: 7px 0; font-size: 14.5px; color: #2b2b2b; }
+.ds-quote-items b { font-family: var(--font-en); font-weight: 600; font-size: 15px; color: #444; white-space: nowrap; }
+.ds-quote-total { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 10px; padding: 14px 0 6px; }
+.ds-quote-total span { font-size: 15px; font-weight: 700; color: #2b2b2b; margin-right: auto; }
+.ds-quote-total s { font-family: var(--font-en); font-size: 14px; color: var(--muted); }
+.ds-quote-total b { font-family: var(--font-en); font-size: 24px; line-height: 1.2; color: #2d4970; white-space: nowrap; }
+.ds-quote-total em { font-style: normal; font-size: 15px; }
+.ds-quote-note { font-size: 12.5px; line-height: 1.7; color: #ac7f5e; }
+/* 節日商品卡：圖片輪播 */
+.ds-work-slider { position: relative; }
+.ds-work-slider .gp-slider, .ds-work-slider .gp-slides { height: 100%; }
+.ds-work-slider .gp-slides img { width: 100%; height: 100%; object-fit: cover; object-position: top center; }
+.ds-work-slider .gp-slides img[src*="couplet"] { object-position: center; }
+.ds-work-card:hover .ds-work-slider img { transform: none; }
+.ds-work-slider .gp-dots { position: absolute; left: 0; right: 0; bottom: 0; margin: 0; z-index: 2; }
+.ds-work-slider .gp-dots button { box-shadow: none; }
+.ds-work-slider .gp-dots button::before { background: rgba(255,255,255,.9); box-shadow: 0 0 0 1px rgba(28,34,46,.18); }
+.ds-work-slider .gp-dots button.is-active::before { background: var(--navy); box-shadow: none; }
