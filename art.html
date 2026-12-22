@@ -68,7 +68,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css?v=202" />
   <link rel="stylesheet" href="hig-refresh.css?v=27" />
-  <link rel="stylesheet" href="minimal.css?v=11" />
+  <link rel="stylesheet" href="minimal.css?v=12" />
 </head>
 <body class="page-goods page-art">
   <a class="skip-link" href="#main">跳到主要內容</a>
@@ -136,24 +136,89 @@
           <p class="mn-lead">每一件，都從一張手繪插畫開始。<br />穿在身上的，是一小段故事。</p>
         </header>
 
-        <!-- 新增一款：複製一個 <a class="at-item">，再複製 art-swan.html 改成新的細節頁 -->
-        <div class="at-grid">
-          <a class="at-item" href="art-swan.html">
-            <span class="at-item-img"><img src="assets/art/swan-tee.webp" alt="拱門天鵝 T 恤背面" width="1200" height="1146" /></span>
-            <span class="at-item-name">拱門天鵝 T 恤／深藍</span>
-            <span class="at-item-price">籌備中</span>
-          </a>
-          <a class="at-item" href="art-dream.html">
-            <span class="at-item-img"><img src="assets/art/dream-tee.webp" alt="炭灰短袖 T 恤背面：拱門裡捧著水晶球的女孩，身邊有魚、星星與珊瑚，上方有 Lemon 簽名" width="1200" height="1107" /></span>
-            <span class="at-item-name">✦ 《夢想 DREAM》／炭灰</span>
-            <span class="at-item-price">籌備中</span>
-          </a>
-          <div class="at-item at-item-next">
-            <span class="at-item-img"><span>NEXT</span></span>
-            <span class="at-item-name">下一款設計</span>
-            <span class="at-item-price">敬請期待</span>
-          </div>
-        </div>
+        <!-- 新增商品：複製一個 <li>…</li>，換圖片、名稱、價格與連結；空位（is-empty）直接取代掉 -->
+        <nav class="at-jump" aria-label="系列"><a href="#series-1">藝術奇幻T-shirt</a><a href="#series-2">系列二</a><a href="#series-3">系列三</a></nav>
+
+        <!-- ===== 系列 1 ===== -->
+        <section class="at-series" id="series-1" aria-labelledby="series-1-title">
+          <h2 class="mn-title" id="series-1-title">藝術奇幻T-shirt</h2>
+          <ul class="at-cards">
+            <li><a class="at-card" href="art-swan.html">
+              <span class="at-card-img"><i class="at-badge">即將推出</i><img class="lift" src="assets/art/swan-tee.webp" alt="拱門天鵝 T 恤背面" width="1200" height="1146" /></span>
+              <span class="at-card-name">藝術奇幻T-shirt｜拱門天鵝／深藍</span>
+              <span class="at-card-price">NT$ <span class="at-todo">待填</span></span>
+            </a></li>
+            <li><a class="at-card" href="art-dream.html">
+              <span class="at-card-img"><i class="at-badge">即將推出</i><img src="assets/art/dream-tee.webp" alt="《夢想 DREAM》T 恤背面" width="1200" height="1146" /></span>
+              <span class="at-card-name">藝術奇幻T-shirt｜✦《夢想 DREAM》／炭灰</span>
+              <span class="at-card-price">NT$ <span class="at-todo">待填</span></span>
+            </a></li>
+            <li><div class="at-card is-empty">
+              <span class="at-card-img"><em>商品圖</em></span>
+              <span class="at-card-name">商品名稱</span>
+              <span class="at-card-price">NT$ —</span>
+            </div></li>
+            <li><div class="at-card is-empty">
+              <span class="at-card-img"><em>商品圖</em></span>
+              <span class="at-card-name">商品名稱</span>
+              <span class="at-card-price">NT$ —</span>
+            </div></li>
+          </ul>
+        </section>
+
+        <!-- ===== 系列 2 ===== -->
+        <section class="at-series" id="series-2" aria-labelledby="series-2-title">
+          <h2 class="mn-title" id="series-2-title"><span class="at-todo">系列名稱 02</span></h2>
+          <ul class="at-cards">
+            <li><div class="at-card is-empty">
+              <span class="at-card-img"><em>商品圖</em></span>
+              <span class="at-card-name">商品名稱</span>
+              <span class="at-card-price">NT$ —</span>
+            </div></li>
+            <li><div class="at-card is-empty">
+              <span class="at-card-img"><em>商品圖</em></span>
+              <span class="at-card-name">商品名稱</span>
+              <span class="at-card-price">NT$ —</span>
+            </div></li>
+            <li><div class="at-card is-empty">
+              <span class="at-card-img"><em>商品圖</em></span>
+              <span class="at-card-name">商品名稱</span>
+              <span class="at-card-price">NT$ —</span>
+            </div></li>
+            <li><div class="at-card is-empty">
+              <span class="at-card-img"><em>商品圖</em></span>
+              <span class="at-card-name">商品名稱</span>
+              <span class="at-card-price">NT$ —</span>
+            </div></li>
+          </ul>
+        </section>
+
+        <!-- ===== 系列 3 ===== -->
+        <section class="at-series" id="series-3" aria-labelledby="series-3-title">
+          <h2 class="mn-title" id="series-3-title"><span class="at-todo">系列名稱 03</span></h2>
+          <ul class="at-cards">
+            <li><div class="at-card is-empty">
+              <span class="at-card-img"><em>商品圖</em></span>
+              <span class="at-card-name">商品名稱</span>
+              <span class="at-card-price">NT$ —</span>
+            </div></li>
+            <li><div class="at-card is-empty">
+              <span class="at-card-img"><em>商品圖</em></span>
+              <span class="at-card-name">商品名稱</span>
+              <span class="at-card-price">NT$ —</span>
+            </div></li>
+            <li><div class="at-card is-empty">
+              <span class="at-card-img"><em>商品圖</em></span>
+              <span class="at-card-name">商品名稱</span>
+              <span class="at-card-price">NT$ —</span>
+            </div></li>
+            <li><div class="at-card is-empty">
+              <span class="at-card-img"><em>商品圖</em></span>
+              <span class="at-card-name">商品名稱</span>
+              <span class="at-card-price">NT$ —</span>
+            </div></li>
+          </ul>
+        </section>
 
         <section class="at-sec" aria-labelledby="at-news-title">
           <header class="mn-head"><p class="mn-en">NEWS</p><h2 class="mn-title" id="at-news-title">最新消息</h2></header>

@@ -348,3 +348,29 @@ main { overflow-x: clip; }
 /* 周邊商品與客人訂製實拍：分成兩塊 */
 .ge-card { padding-bottom: 0; }
 .ge-real { margin-top: clamp(64px, 7.5vw, 104px); padding-top: 0; }
+
+/* ---------- 藝術 T 恤列表：依系列分區，每列四件 ---------- */
+.at-jump { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px 32px; margin-bottom: clamp(40px, 5vw, 64px); font-size: 13.5px; letter-spacing: .1em; }
+.at-jump a { padding: 4px 0; color: var(--ink-2); box-shadow: inset 0 -1px 0 #ccc; transition: box-shadow .25s, color .25s; }
+.at-jump a:hover { color: #222; box-shadow: inset 0 -3px 0 var(--logo-green); }
+.at-series { scroll-margin-top: 110px; }
+.at-series + .at-series { margin-top: clamp(64px, 7.5vw, 104px); }
+.at-series .mn-title { text-align: center; }
+.at-cards { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 40px 28px; margin-top: clamp(24px, 3vw, 40px); }
+.at-card { display: block; }
+.at-card-img { position: relative; display: grid; place-items: center; aspect-ratio: 1; overflow: hidden; background: #fff; }
+.at-card-img img { width: 100%; height: 100%; object-fit: contain; transition: opacity .3s; }
+.at-card-img img.lift { filter: brightness(1.07); }
+.at-card:hover .at-card-img img { opacity: .78; }
+.at-badge { position: absolute; z-index: 1; left: 0; top: 0; font-style: normal; font-size: 12px; letter-spacing: .06em; line-height: 1; padding: 7px 9px; background: var(--logo-green); color: #222; }
+.at-card-name { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; margin-top: 16px; font-size: 14px; line-height: 1.75; min-height: 3.5em; color: var(--muted); letter-spacing: .06em; }
+.at-card-price { display: block; margin-top: 8px; font-size: 14.5px; color: #333; }
+.at-card.is-empty .at-card-img { background: #f7f7f6; }
+.at-card.is-empty em { font-style: normal; font-size: 12.5px; letter-spacing: .2em; color: #8f8f8b; }
+.at-card.is-empty .at-card-name, .at-card.is-empty .at-card-price { color: #8f8f8b; }
+@media (max-width: 860px) {
+  .at-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 14px; }
+  .at-card-name { font-size: 13px; margin-top: 12px; }
+  .at-badge { font-size: 11px; padding: 6px 7px; }
+  .at-jump { gap: 6px 22px; }
+}
