@@ -374,3 +374,7 @@ main { overflow-x: clip; }
   .at-badge { font-size: 11px; padding: 6px 7px; }
   .at-jump { gap: 6px 22px; }
 }
+
+.at-list li { grid-template-columns: 1fr; text-align: center; }
+.at-list-note { margin-top: 22px; text-align: center; font-size: 13px; color: var(--muted); }
+.mn-head + .at-series, .mn-head + * + .at-series, #series-1 { margin-top: clamp(52px, 6vw, 80px); }
