@@ -335,3 +335,12 @@ main { overflow-x: clip; }
 }
 .order-box .order-form { border-top: 0; background: none; }
 .plans .plan-list .amt { background: none !important; padding-inline: 0 !important; border-radius: 0; }
+
+/* ---------- 藝術 T 恤：單件款式橫條（1 件滿版、2 件對分、更多件左右滑） ---------- */
+.at-strip { display: flex; gap: 20px; margin-top: clamp(24px, 3vw, 36px); overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: thin; scrollbar-color: #bbb transparent; padding-bottom: 6px; }
+.at-strip li { flex: 1 0 min(100%, 470px); scroll-snap-align: start; background: #f8f8f7; }
+.at-strip li:not(:only-child) { flex-basis: min(86%, 470px); }
+.at-strip .at-home-next { height: 100%; margin: 0; border: 0; padding: clamp(18px, 2.4vw, 32px); grid-template-columns: minmax(120px, 42%) minmax(0, 1fr); gap: clamp(18px, 3vw, 40px); }
+.at-strip .at-home-next img { background: none; max-width: 340px; justify-self: center; transition: opacity .3s; }
+.at-strip .at-home-next:hover img { opacity: .82; }
+.at-strip .at-home-next b { font-size: 16.5px; }
