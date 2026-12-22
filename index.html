@@ -211,7 +211,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css?v=202" />
   <link rel="stylesheet" href="hig-refresh.css?v=27" />
-  <link rel="stylesheet" href="minimal.css?v=24" />
+  <link rel="stylesheet" href="minimal.css?v=26" />
 </head>
 <body>
   <a class="skip-link" href="#main">跳到主要內容</a>
@@ -466,18 +466,23 @@
           <h2 class="h2">設計費用</h2>
         </header>
 
-        <div class="plans">
+        <div class="plans plans-clean">
           <article class="plan reveal" id="price-a" style="--d:0">
-            <h3 class="plan-name"><span class="plan-name-text">PLAN A <span class="nowrap plan-name-box">設計費</span></span><img class="plan-icon" src="assets/price/plan-a-icon.svg" alt="" aria-hidden="true" width="141" height="89" /></h3>
-            <p class="plan-sub">半身 Q 版插畫 <span class="sub-line"><em>皆附簡約的線條背景！</em><span class="tag tag-navy">早鳥價</span></span></p>
-            <ul class="plan-list">
-              <li><div><b class="wrap-ok"><span class="nowrap">單人半身</span> <span class="nowrap">/ Q 版</span></b><small class="spec-note">簡約Q版風格</small></div><div class="amt-group"><span class="amt"><i class="amt-label">彩色版本</i>$600</span><span class="amt"><i class="amt-label">單色線稿</i>$500</span></div></li>
-              <li class="hot"><div><b class="hot-title">3人半身合畫<span class="nowrap">優惠<span class="tag tag-lime">人氣</span></span></b><small class="spec-note">簡約Q版風格</small></div><div class="amt-group"><span class="amt"><i class="amt-label">彩色版本</i>$1,500</span><span class="amt"><i class="amt-label">單色線稿</i>$1,200</span></div></li>
-              <li><div><b class="wrap-ok"><span class="nowrap">第4人起每增加一位</span> <span class="nowrap">人物or毛孩</span></b><small class="spec-note">人物or寵物、半身Q版風格</small></div><span class="amt amt-stack"><i class="amt-label">彩色版本/單色線稿</i>+$400</span></li>
-              <li><div><b class="wrap-ok"><span class="nowrap">20字內手寫字</span><span class="nowrap">＋簡單線背景</span></b><small class="spec-note">任何有意義的一句話</small></div><span class="amt amt-free">免費</span></li>
-              <li><div><b>特殊場景／背景</b><small class="spec-note">視複雜度討論報價！</small></div><span class="amt">+$800 <small>起</small></span></li>
-            </ul>
-            <p class="plan-note">此為早鳥優惠價，適用「基本半身 Q 版」；<br />如有需要其他插畫風格、精緻全身、特殊服裝、與複雜場景另外估價。</p>
+            <header class="ph">
+              <div><p class="ph-no">PLAN A</p><h3 class="ph-title">設計費</h3><p class="ph-desc">半身 Q 版插畫，<span class="nowrap">皆附簡約的線條背景・</span><span class="nowrap">早鳥價</span></p></div>
+              <img class="ph-art" src="assets/price/plan-a-icon.svg" alt="" aria-hidden="true" width="141" height="89" />
+            </header>
+            <table class="pt">
+              <thead><tr><th scope="col"><span class="sr-only">項目</span></th><th scope="col">彩色</th><th scope="col">單色線稿</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">單人</th><td>$600</td><td>$500</td></tr>
+                <tr><th scope="row">3 人合畫優惠<span class="pt-hot">人氣</span></th><td>$1,500</td><td>$1,200</td></tr>
+                <tr><th scope="row">第 4 人起，每加一位<small>人物或毛孩</small></th><td>+$400</td><td>+$400</td></tr>
+                <tr><th scope="row">20 字內手寫字＋簡單線背景</th><td colspan="2">免費</td></tr>
+                <tr><th scope="row">特殊場景／背景<small>視複雜度討論報價</small></th><td colspan="2">+$800 <small>起</small></td></tr>
+              </tbody>
+            </table>
+            <p class="pr-note">此為早鳥優惠價，適用「基本半身 Q 版」；<br />如有需要其他插畫風格、精緻全身、特殊服裝、與複雜場景另外估價。</p>
             <details class="plan-notice">
               <summary><span class="notice-title">繪製注意事項 必讀！</span><i class="q-icon" aria-hidden="true"></i></summary>
               <div class="notice-body">
@@ -507,47 +512,52 @@
           </article>
 
           <article class="plan reveal" id="price-b" style="--d:1">
-            <h3 class="plan-name"><span class="plan-name-text">PLAN B <span class="nowrap plan-name-small plan-name-box">➕購周邊印製</span></span><img class="plan-icon" src="assets/price/plan-b-icon.svg" alt="" aria-hidden="true" width="141" height="89" /></h3>
-            <p class="plan-sub">印刷服務 <span class="sub-line"><em>台灣全彩印製，選一種把插畫帶回家<span class="nowrap">（不含插畫設計費）</span></em></span></p>
+            <header class="ph">
+              <div><p class="ph-no">PLAN B</p><h3 class="ph-title">加購周邊印製</h3><p class="ph-desc">台灣全彩印製，選一種把插畫帶回家<span class="nowrap">（不含插畫設計費）</span></p></div>
+              <img class="ph-art" src="assets/price/plan-b-icon.svg" alt="" aria-hidden="true" width="141" height="89" />
+            </header>
             <div class="pb-tabs" role="tablist" aria-label="周邊品項">
-              <button type="button" role="tab" id="pb-tab-purse" aria-controls="pb-purse" aria-selected="true"><img class="pb-ico" src="assets/goods/purse-art.webp" alt="" aria-hidden="true" width="28" height="24" />零錢包</button>
-              <button type="button" role="tab" id="pb-tab-tote" aria-controls="pb-tote" aria-selected="false" tabindex="-1"><img class="pb-ico" src="assets/goods/tote-art.webp" alt="" aria-hidden="true" width="28" height="24" />帆布包</button>
-              <button type="button" role="tab" id="pb-tab-frame" aria-controls="pb-frame" aria-selected="false" tabindex="-1"><img class="pb-ico" src="assets/goods/frame-art.webp" alt="" aria-hidden="true" width="28" height="24" />相框</button>
-              <button type="button" role="tab" id="pb-tab-tee" aria-controls="pb-tee" aria-selected="false" tabindex="-1"><img class="pb-ico" src="assets/goods/tee-icon.webp" alt="" aria-hidden="true" width="28" height="24" />紀念 T 恤</button>
+              <button type="button" role="tab" id="pb-tab-purse" aria-controls="pb-purse" aria-selected="true">零錢包</button>
+              <button type="button" role="tab" id="pb-tab-tote" aria-controls="pb-tote" aria-selected="false" tabindex="-1">帆布包</button>
+              <button type="button" role="tab" id="pb-tab-frame" aria-controls="pb-frame" aria-selected="false" tabindex="-1">相框</button>
+              <button type="button" role="tab" id="pb-tab-tee" aria-controls="pb-tee" aria-selected="false" tabindex="-1">紀念 T 恤</button>
             </div>
             <div class="pb-panel" id="pb-purse" role="tabpanel" aria-labelledby="pb-tab-purse">
-            <ul class="plan-list">
-              <li><div><b>防水零錢包</b><small class="spec-note">直徑 10cm・熱昇華印刷，<span class="hl">圖案染進纖維</span></small></div><span class="amt">+$400 <small>/個</small></span></li>
-              <li><div><b>排版印刷示意模擬圖</b></div><span class="amt amt-free">免費</span></li>
-              <li><div><b>店到店運送</b><small class="spec-note">限本島一般超商店到店，<span class="hl">5 件以上免運費！</span></small></div><span class="amt">+$60 <small>/筆</small></span></li>
+            <ul class="pr">
+              <li><div><b>防水零錢包</b><small>直徑 10cm・熱昇華印刷，圖案染進纖維</small></div><span class="pr-amt">+$400 <small>/個</small></span></li>
+              <li><div><b>排版印刷示意模擬圖</b></div><span class="pr-amt">免費</span></li>
+              <li><div><b>店到店運送</b><small>限本島一般超商店到店，5 件以上免運費！</small></div><span class="pr-amt">+$60 <small>/筆</small></span></li>
             </ul>
-            <p class="plan-note">此區為「完成插畫後」的零錢包加購費用，不含插畫設計費；台灣印製，一般 7 個工作天出貨（不含假日）。可以和帆布包、相框混搭，合計 <b>5 件以上免運費</b>（T 恤為 6 件以上免運）。<a class="plan-more" href="goods.html#purse">看零錢包細節 →</a></p>
+            <p class="pr-note">此區為「完成插畫後」的零錢包加購費用，不含插畫設計費；台灣印製，一般 7 個工作天出貨（不含假日）。可以和帆布包、相框混搭，合計 <b>5 件以上免運費</b>（T 恤為 6 件以上免運）。<a class="pr-link" href="goods.html#purse">看零錢包細節 →</a></p>
             </div>
             <div class="pb-panel" id="pb-tote" role="tabpanel" aria-labelledby="pb-tab-tote" hidden>
-            <ul class="plan-list">
-              <li><div><b>側背帆布小包</b><small class="spec-note">高 30×寬 35×底寬 10cm・熱昇華印刷・開口押扣</small></div><span class="amt">+$500 <small>/個</small></span></li>
-              <li><div><b>排版印刷示意模擬圖</b></div><span class="amt amt-free">免費</span></li>
-              <li><div><b>店到店運送</b><small class="spec-note">限本島一般超商店到店，<span class="hl">5 件以上免運費！</span></small></div><span class="amt">+$60 <small>/筆</small></span></li>
+            <ul class="pr">
+              <li><div><b>側背帆布小包</b><small>高 30×寬 35×底寬 10cm・熱昇華印刷・開口押扣</small></div><span class="pr-amt">+$500 <small>/個</small></span></li>
+              <li><div><b>排版印刷示意模擬圖</b></div><span class="pr-amt">免費</span></li>
+              <li><div><b>店到店運送</b><small>限本島一般超商店到店，5 件以上免運費！</small></div><span class="pr-amt">+$60 <small>/筆</small></span></li>
             </ul>
-            <p class="plan-note">此區為「完成插畫後」的帆布包加購費用，不含插畫設計費；台灣印製，一般 7 個工作天出貨（不含假日）。可以和零錢包、相框混搭，合計 <b>5 件以上免運費</b>（T 恤為 6 件以上免運）。<a class="plan-more" href="goods.html#tote">看帆布包細節 →</a></p>
+            <p class="pr-note">此區為「完成插畫後」的帆布包加購費用，不含插畫設計費；台灣印製，一般 7 個工作天出貨（不含假日）。可以和零錢包、相框混搭，合計 <b>5 件以上免運費</b>（T 恤為 6 件以上免運）。<a class="pr-link" href="goods.html#tote">看帆布包細節 →</a></p>
             </div>
             <div class="pb-panel" id="pb-frame" role="tabpanel" aria-labelledby="pb-tab-frame" hidden>
-            <ul class="plan-list">
-              <li><div><b>實木相框</b><small class="spec-note">松木、雙玻璃・正方形 6 寸，內徑 15.2×15.2cm・<span class="hl">買相框送印刷</span></small></div><span class="amt">+$360 <small>/個</small></span></li>
-              <li><div><b>排版印刷示意模擬圖</b></div><span class="amt amt-free">免費</span></li>
-              <li><div><b>店到店運送</b><small class="spec-note">限本島一般超商店到店，<span class="hl">5 件以上免運費！</span></small></div><span class="amt">+$60 <small>/筆</small></span></li>
+            <ul class="pr">
+              <li><div><b>實木相框</b><small>松木、雙玻璃・正方形 6 寸，內徑 15.2×15.2cm・買相框送印刷</small></div><span class="pr-amt">+$360 <small>/個</small></span></li>
+              <li><div><b>排版印刷示意模擬圖</b></div><span class="pr-amt">免費</span></li>
+              <li><div><b>店到店運送</b><small>限本島一般超商店到店，5 件以上免運費！</small></div><span class="pr-amt">+$60 <small>/筆</small></span></li>
             </ul>
-            <p class="plan-note">此區為「完成插畫後」的相框加購費用（含印刷），不含插畫設計費；台灣印製，一般 7 個工作天出貨（不含假日）。可以和零錢包、帆布包混搭，合計 <b>5 件以上免運費</b>（T 恤為 6 件以上免運）。<a class="plan-more" href="goods.html#frame">看相框細節 →</a></p>
+            <p class="pr-note">此區為「完成插畫後」的相框加購費用（含印刷），不含插畫設計費；台灣印製，一般 7 個工作天出貨（不含假日）。可以和零錢包、帆布包混搭，合計 <b>5 件以上免運費</b>（T 恤為 6 件以上免運）。<a class="pr-link" href="goods.html#frame">看相框細節 →</a></p>
             </div>
             <div class="pb-panel" id="pb-tee" role="tabpanel" aria-labelledby="pb-tab-tee" hidden>
-            <ul class="plan-list">
-              <li class="has-method"><div><b>成人/兒童</b><small class="spec-note">含素面衣服＋<span class="hl">單面A5大小</span>印刷彩色圖</small><button type="button" class="method-btn" data-open-dialog="print-method">印刷工法介紹<span class="method-arrow" aria-hidden="true">→</span></button></div><div class="amt-group amt-quad"><span class="amt"><i class="amt-label">短袖・轉印</i>+$500 <small>/件</small></span><span class="amt"><i class="amt-label">短袖・直噴</i>+$740 <small>/件</small></span><span class="amt"><i class="amt-label">長袖・轉印</i>+$680 <small>/件</small></span></div></li>
-              <li><div><b>升級雙面印製</b><small class="spec-note">＋價購 - A5尺寸印刷彩色圖</small></div><span class="amt">+$40 <small>/件</small></span></li>
-              <li><div><b>排版印刷示意模擬圖</b></div><span class="amt amt-free">免費</span></li>
-              <li><div><b>店到店運送</b><small class="spec-note">限本島一般超商店到店，<span class="hl">T 恤 6 件以上免運費！</span></small></div><span class="amt">+$60 <small>/筆</small></span></li>
-              <li><div><b>衣服印刷急件費</b><small class="spec-note">衣服送印後10～13個工作天，加急件減3個工作天</small></div><span class="amt">+20%</span></li>
+            <p class="pr-intro">成人／兒童，含素面衣服＋單面 A5 大小印刷彩色圖。<button type="button" class="pr-link" data-open-dialog="print-method">印刷工法介紹 →</button></p>
+            <ul class="pr">
+              <li><div><b>短袖・轉印</b></div><span class="pr-amt">+$500 <small>/件</small></span></li>
+              <li><div><b>短袖・直噴</b></div><span class="pr-amt">+$740 <small>/件</small></span></li>
+              <li><div><b>長袖・轉印</b></div><span class="pr-amt">+$680 <small>/件</small></span></li>
+              <li><div><b>升級雙面印製</b><small>＋價購 - A5尺寸印刷彩色圖</small></div><span class="pr-amt">+$40 <small>/件</small></span></li>
+              <li><div><b>排版印刷示意模擬圖</b></div><span class="pr-amt">免費</span></li>
+              <li><div><b>店到店運送</b><small>限本島一般超商店到店，T 恤 6 件以上免運費！</small></div><span class="pr-amt">+$60 <small>/筆</small></span></li>
+              <li><div><b>衣服印刷急件費</b><small>衣服送印後10～13個工作天，加急件減3個工作天</small></div><span class="pr-amt">+20%</span></li>
             </ul>
-            <p class="plan-note">此區為「完成插畫後」的 T 恤加購費用，不含插畫設計費；顏色、尺寸與材質依實際型號確認。本島一般店到店運費 $60／筆，不按件數累計，<b>T 恤 6 件以上免運費</b>；若多件需分箱、超材積或特殊寄送，須另行確認運費。<b>2 件以上有套組價，一起穿更划算！</b><a class="plan-more" href="goods.html#packages">看 T 恤套組價 →</a></p>
+            <p class="pr-note">此區為「完成插畫後」的 T 恤加購費用，不含插畫設計費；顏色、尺寸與材質依實際型號確認。本島一般店到店運費 $60／筆，不按件數累計，<b>T 恤 6 件以上免運費</b>；若多件需分箱、超材積或特殊寄送，須另行確認運費。<b>2 件以上有套組價，一起穿更划算！</b><a class="pr-link" href="goods.html#packages">看 T 恤套組價 →</a></p>
             </div>
           </article>
         </div>

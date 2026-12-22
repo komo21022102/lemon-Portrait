@@ -462,3 +462,51 @@ body { padding-top: 105px; }
   .h2, .packs-title, .rp-title, .works-title, .gp-title, .ge-title, .mn-title, .gh-title, .story-title, .dsh-title { letter-spacing: .08em; text-wrap: balance; }
 }
 .ge-card .ge-head .ge-title { font-size: clamp(26px, 2.6vw, 34px); line-height: 1.5; }
+
+/* =========================================================
+   設計費用（清爽版）：價目表排版，全區只用三種字級、一個綠色重點
+   ========================================================= */
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.plans.plans-clean { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; padding: 0; margin-top: 0; overflow: visible; align-items: stretch; }
+.plans-clean .plan, .plans-clean .plan#price-a, .plans-clean .plan#price-b { padding: clamp(24px, 3vw, 40px); background: #f8f8f7; }
+.ph { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; min-height: 112px; }
+.ph-no { font-size: 12px; letter-spacing: .2em; color: var(--muted); }
+.ph-title { margin: 4px 0 0; font-weight: 400; font-size: 24px; letter-spacing: .1em; line-height: 1.5; color: #333; }
+.ph-desc { margin-top: 6px; font-size: 13px; line-height: 1.8; color: var(--ink-2); }
+.ph-art { flex: none; width: 84px; height: auto; }
+.pt { width: 100%; border-collapse: collapse; margin-top: 12px; }
+.pt th, .pt td { padding: 15px 0; border-bottom: 1px solid #e6e6e3; font-weight: 400; font-size: 15px; line-height: 1.6; vertical-align: middle; }
+.pt tbody th { text-align: left; padding-right: 12px; }
+.pt td, .pt thead th:not(:first-child) { width: 82px; text-align: right; white-space: nowrap; }
+.pt thead th { padding: 0 0 10px; font-size: 12.5px; color: var(--muted); }
+.pt small, .pr small { font-size: 12.5px; color: var(--muted); font-weight: 400; }
+.pt tbody th small { display: block; }
+.pt tr:last-child th, .pt tr:last-child td, .pr li:last-child { border-bottom: 0; }
+.pt-hot { margin-left: 10px; padding: 2px 8px; font-size: 12px; background: var(--logo-green); color: #222; }
+.pr li { display: flex; justify-content: space-between; align-items: center; gap: 20px; padding: 15px 0; border-bottom: 1px solid #e6e6e3; font-size: 15px; line-height: 1.6; }
+.pr b { font-weight: 400; }
+.pr div small { display: block; }
+.pr-amt { flex: none; white-space: nowrap; }
+.pr-intro { margin-top: 16px; font-size: 13px; line-height: 1.8; color: var(--ink-2); }
+.pr-note { margin-top: 14px; padding-top: 16px; border-top: 1px solid #e6e6e3; font-size: 12.5px; line-height: 1.95; color: var(--muted); }
+.pr-note b { font-weight: 400; }
+.pr-link { display: inline; padding: 0; font-size: inherit; color: #333; text-decoration: underline; text-underline-offset: 4px; text-decoration-color: #aaa; }
+.pr-link:hover { text-decoration-color: #333; }
+.plans-clean .pb-tabs { display: grid; grid-template-columns: repeat(4, auto); justify-content: space-between; gap: 0 12px; margin: 12px 0 0; padding: 0; border-bottom: 1px solid #e6e6e3; border-radius: 0; }
+.plans-clean .pb-tabs button { min-height: 44px; padding: 0 4px; font-size: 14px; flex-direction: row; color: var(--muted); }
+.plans-clean .pb-tabs button[aria-selected="true"] { color: #222; font-weight: 400; }
+.plans-clean .plan-notice { margin-top: 16px; }
+.plans-clean .notice-title { font-size: 14px; font-weight: 400; box-shadow: none; text-decoration: underline; text-underline-offset: 5px; text-decoration-color: #aaa; }
+@media (max-width: 760px) {
+  .plans.plans-clean { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  .plans-clean .plan { width: auto; }
+  .plans-clean + .swipe-dots { display: none; }
+  .ph { min-height: 0; }
+  .ph-art { width: 66px; }
+  .pt td, .pt thead th:not(:first-child) { width: 68px; }
+}
+.price .section-head { margin-bottom: clamp(28px, 3.4vw, 44px) !important; }
+.plans.plans-clean { margin-inline: auto; }
+.ph-art { width: 118px; margin: -14px -16px 0 0; }
+.pr-intro { margin-bottom: 4px; }
+@media (max-width: 760px) { .plans.plans-clean { margin-inline: 0; } .ph-art { width: 96px; margin: -12px -14px 0 0; } }
