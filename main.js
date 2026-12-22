@@ -347,7 +347,7 @@
      價格改這裡：單件價寫在 index.html 的 data-price；套組折扣規則在 dealFor() */
   const calc = $('#calc');
   if (calc) {
-    const DOUBLE = 60, SHIP = 60, FREE_SHIP_MIN = 5, FREE_SHIP_TEE = 1, RUSH_RATE = 0.2; // 雙面 +$60／件；零錢包・帆布包・相框合計 5 件以上免運；訂單含 T 恤（1 件起）整筆免運
+    const DOUBLE = 60, SHIP = 60, FREE_SHIP_MIN = 5, RUSH_RATE = 0.2; // 雙面 +$60／件；零錢包・帆布包・相框合計 5 件以上免運；T 恤一律免運，混搭時周邊仍收運費
     const money = (n) => '$' + n.toLocaleString('en-US');
     const rows = $$('.calc-row[data-price]', calc);
     // PLAN A 彩色：1 人 $600、2 人 $1,200、3 人 $1,500、第 4 人起每位（人物或毛孩）+$400
@@ -356,7 +356,7 @@
     const designFor = (p, t) => (p <= 0 ? 0 : p === 1 ? t.one : p === 2 ? t.one * 2 : t.three + t.extra * (p - 3));
     const BG = 800;
     const dealFor = (n) => {
-      if (n >= 10) return { name: '大家族價（每件 −$40＋免運）', off: 40 * n, freeShip: true };
+      if (n >= 10) return { name: '大家族價（每件 −$40＋免運）', off: 40 * n };
       if (n >= 4) return { name: '四人以上暖心價（每件 −$20）', off: 20 * n };
       if (n === 3) return { name: '小家庭三人幸福價', off: 80 };
       if (n === 2) return { name: '情侶雙人套組', off: 60 };
@@ -382,7 +382,8 @@
       const double = $('#calc-double').checked;
       if (double) { sub += DOUBLE * teeN; teeSub += DOUBLE * teeN; }
       const deal = goodsMode ? { name: '', off: 0 } : dealFor(teeN); // 套組優惠只算 T 恤件數
-      const freeShip = (n - teeN) >= FREE_SHIP_MIN || teeN >= FREE_SHIP_TEE || deal.freeShip;
+      const goodsN = n - teeN; // T 恤一律免運；零錢包・帆布包・相框未滿 5 件收一筆運費
+      const freeShip = goodsN === 0 || goodsN >= FREE_SHIP_MIN;
       const ship = n === 0 || freeShip ? 0 : SHIP;
       // 衣服印刷急件：T 恤印製費（扣掉套組優惠後）+20%
       const rush = !!($('#calc-rush') && $('#calc-rush').checked && teeN);
@@ -488,7 +489,7 @@
         if (q.double && q.teeN) B.push([`${goodsMode ? 'T 恤' : ''}升級雙面印製 ${q.teeN} 件`, `${money(DOUBLE)} × ${q.teeN}`, money(DOUBLE * q.teeN)]);
         if (q.deal.off) B.push([q.deal.name, '套組優惠', '−' + money(q.deal.off)]);
         if (q.rush) B.push(['衣服印刷急件費', '+20%，加急件減 3 個工作天', '+' + money(q.rushFee)]);
-        B.push(['店到店運費', q.freeShip ? (q.deal.freeShip ? '大家族價免運' : q.teeN >= FREE_SHIP_TEE ? 'T 恤免運（本島 7-11 店到店）' : '周邊 5 件以上免運') : '本島一般超商店到店', q.freeShip ? '免運' : money(q.ship)]);
+        B.push(['店到店運費', q.freeShip ? (q.n > q.teeN ? '周邊 5 件以上免運' : 'T 恤免運（本島 7-11 店到店）') : q.teeN ? '周邊運費，T 恤免運' : '本島一般超商店到店', q.freeShip ? '免運' : money(q.ship)]);
       }
 
       const W = 1080, P = 72, CW = W - P * 2;
