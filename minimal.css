@@ -545,3 +545,11 @@ body { padding-top: 105px; }
 /* 首頁周邊四格：圖片區高度減半，插圖大小盡量維持 */
 .ge-art { aspect-ratio: 2 / 1; }
 .ge-art img { max-height: 78%; }
+
+/* 藝術 T 恤：注意事項 */
+.at-specs-notes { grid-column: 1 / -1; }
+.at-notes { margin: 0; padding: 0; list-style: none; font-size: 14.5px; line-height: 1.8; }
+.at-notes li { position: relative; padding-left: 1.3em; }
+.at-notes li + li { margin-top: 6px; }
+.at-notes li::before { content: "＊"; position: absolute; left: 0; }
+.at-notes-end { margin-top: 16px; font-size: 14.5px; line-height: 1.8; }
