@@ -449,3 +449,16 @@ body { padding-top: 105px; }
 .news-card { padding-left: clamp(20px, 3vw, 40px); }
 @media (max-width: 1000px) { .news-thumb { grid-row: 1 / span 2; } }
 @media (max-width: 640px) { .news-card { padding-left: 12px; } .news-thumb { width: 108px; } }
+
+/* ---------- 標題層級放大（區塊標題約 +6～8px，頁面主標再大一級） ---------- */
+.h2, .packs-title, .rp-title, .works-title, .gp-title, .ge-title, .mn-title, .faq-side .h2, .fan-notice-title, #reviews .story-title, .cta-card .h2 {
+  font-size: clamp(26px, 2.6vw, 34px); line-height: 1.5; letter-spacing: .12em;
+}
+.gh-title, .story-title, .dsh-title, h1.mn-title { font-size: clamp(30px, 3.2vw, 42px); line-height: 1.5; letter-spacing: .12em; }
+.at-info h1 { font-size: clamp(26px, 2.5vw, 33px); }
+.news-title { font-size: clamp(20px, 2vw, 26px); }
+.ge-real-title { font-size: clamp(20px, 1.9vw, 24px); }
+@media (max-width: 560px) {
+  .h2, .packs-title, .rp-title, .works-title, .gp-title, .ge-title, .mn-title, .gh-title, .story-title, .dsh-title { letter-spacing: .08em; text-wrap: balance; }
+}
+.ge-card .ge-head .ge-title { font-size: clamp(26px, 2.6vw, 34px); line-height: 1.5; }
