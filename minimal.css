@@ -282,3 +282,6 @@ main { overflow-x: clip; }
 .at-home-next small { display: block; margin-top: 8px; font-size: 13px; line-height: 2; }
 .at-en { font-style: italic; letter-spacing: .04em; color: var(--muted); }
 .at-home-next .at-en { display: block; margin-top: 6px; }
+/* 外框透明，讓底色一路鋪滿到邊緣，變色時不留深色線 */
+.btn, .btn-lime, .btn-navy, .btn-outline-navy, .pill, .pill-outline, .pill-lime, .pill-navy, .header-pills .pill-outline,
+.btn:hover, .pill:hover, .btn:active, .pill:active { border-color: transparent !important; }
