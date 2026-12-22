@@ -553,3 +553,10 @@ body { padding-top: 105px; }
 .at-notes li + li { margin-top: 6px; }
 .at-notes li::before { content: "＊"; position: absolute; left: 0; }
 .at-notes-end { margin-top: 16px; font-size: 14.5px; line-height: 1.8; }
+
+/* 試算表「下載報價」：品牌黃綠色，文字不折行 */
+.calc-actions .btn { white-space: nowrap; }
+.calc-actions .calc-quote-btn, .calc-actions .calc-download-btn { padding-inline: 10px; letter-spacing: .06em; }
+.calc-actions .calc-download-btn { background: var(--logo-green); color: #222; }
+.calc-actions .calc-download-btn .arrow { width: 22px; flex: none; }
+@media (hover: hover) { .calc-actions .calc-download-btn:hover { background: #333; color: #fff; } }
