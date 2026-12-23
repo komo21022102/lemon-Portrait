@@ -255,7 +255,7 @@ b, strong { font-weight: 500; }
 .family-grid .f-card.art-fit img { object-fit: contain; padding: 5%; transform: none; }
 .ds-note, .ds-note.ds-note-wide, #ds-web .ds-note { background: #f7f7f6 !important; }
 .ds-price summary { color: #333 !important; font-weight: 400; }
-.ds-points b::before { background-color: var(--logo-green) !important; color: #333; }
+.ds-points b::before, .ds-checks b::before { background-color: var(--logo-green) !important; color: #333; }
 .ds-work-head .ds-tag { text-align: center; }
 @media (max-width: 960px) { .family-grid { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 8px !important; } .family-grid .f-card { aspect-ratio: 1; } }
 /* 避免輪播卡片在平板與手機寬度往外推 */
