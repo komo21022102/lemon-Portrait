@@ -618,3 +618,6 @@ body { padding-top: 105px; }
   .news-price b { font-size: 14px; }
   .news-body { padding-top: 44px; }
 }
+
+/* 周邊頁結尾詢問區：不要上下線 */
+.page-goods .cta-card { border-top: 0; border-bottom: 0; }
