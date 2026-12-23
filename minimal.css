@@ -595,3 +595,16 @@ body { padding-top: 105px; }
 /* 頁尾 CTA「看客製化服務」：白底、灰黑線框、黑字 */
 .story-cta-actions .btn-navy { background: #fff; color: #222; border: 1.5px solid #333 !important; }
 @media (hover: hover) { .story-cta-actions .btn-navy:hover { background: #333; color: #fff; } }
+
+/* 最新消息：左側插畫滿版貼齊卡片 */
+.news-card { padding: 0 clamp(18px, 2.6vw, 34px) 0 0; }
+.news-body { padding-block: 24px; }
+.news-thumb { align-self: stretch; position: relative; width: clamp(210px, 21vw, 260px); min-height: 220px; overflow: hidden; }
+.news-thumb img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+@media (max-width: 1000px) { .news-body { padding-bottom: 0; } .news-card .btn { margin-bottom: 22px; } }
+@media (max-width: 640px) {
+  .news-card { padding: 0; gap: 0 14px; }
+  .news-body { padding: 14px 12px 14px 0; }
+  .news-thumb { grid-row: 1; width: 37vw; max-width: 220px; }
+  .news-card .btn { grid-column: 1 / -1; justify-self: stretch; justify-content: center; margin: 0; min-height: 48px; }
+}
