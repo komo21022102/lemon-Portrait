@@ -619,5 +619,11 @@ body { padding-top: 105px; }
   .news-body { padding-top: 44px; }
 }
 
-/* 周邊頁結尾詢問區：不要上下線 */
-.page-goods .cta-card { border-top: 0; border-bottom: 0; }
+/* 各頁結尾詢問區：不要上下線 */
+.cta-card { border-top: 0; border-bottom: 0; }
+
+/* 手機：實拍分類五個按鈕排成一列 */
+@media (max-width: 480px) {
+  .rp-filters { gap: 6px; }
+  .rp-filters button { padding-left: 11px; padding-right: 11px; font-size: 13.5px; }
+}
