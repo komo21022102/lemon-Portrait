@@ -609,9 +609,9 @@ body { padding-top: 105px; }
   .news-card .btn { grid-column: 1 / -1; justify-self: stretch; justify-content: center; margin: 0; min-height: 48px; }
 }
 
-/* 最新消息：右上角開賣價標籤，貼齊卡片邊框 */
+/* 最新消息：右上角開賣價標籤，在框線內側，框線完整露出 */
 .news-card { position: relative; }
-.news-price { position: absolute; top: -1.6px; right: -1.6px; margin: 0; padding: 7px 14px; background: var(--logo-green); color: #222; font-size: 13px; line-height: 1.5; letter-spacing: .06em; white-space: nowrap; }
+.news-price { position: absolute; top: 0; right: 0; margin: 0; padding: 7px 14px; background: var(--logo-green); color: #222; font-size: 13px; line-height: 1.5; letter-spacing: .06em; white-space: nowrap; }
 .news-price b { font-size: 15.5px; font-weight: 700; letter-spacing: .02em; }
 @media (max-width: 640px) {
   .news-price { padding: 5px 10px; font-size: 12px; }
