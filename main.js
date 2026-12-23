@@ -374,12 +374,12 @@
     // goods.html 用 data-mode="goods"：沒有 T 恤套組優惠；運費 $60／筆，免運規則同上
     const goodsMode = calc.dataset.mode === 'goods';
     const update = () => {
-      let n = 0, teeN = 0, sub = 0, teeSub = 0;
-      const items = rows.map((r) => ({ name: r.dataset.name || '', price: +r.dataset.price, qty: +$('output', r).value, tee: r.hasAttribute('data-tee') }));
-      items.forEach((it) => { n += it.qty; sub += it.qty * it.price; if (it.tee) { teeN += it.qty; teeSub += it.qty * it.price; } });
+      let n = 0, teeN = 0, bundleN = 0, sub = 0, teeSub = 0;
+      const items = rows.map((r) => ({ name: r.dataset.name || '', price: +r.dataset.price, qty: +$('output', r).value, tee: r.hasAttribute('data-tee'), bundle: r.hasAttribute('data-bundle') }));
+      items.forEach((it) => { n += it.qty; sub += it.qty * it.price; if (it.tee) { teeN += it.qty; teeSub += it.qty * it.price; } if (it.bundle) bundleN += it.qty; });
       const double = $('#calc-double').checked;
       if (double) { sub += DOUBLE * teeN; teeSub += DOUBLE * teeN; }
-      const deal = goodsMode ? { name: '', off: 0 } : dealFor(teeN); // 套組優惠只算 T 恤件數
+      const deal = goodsMode ? { name: '', off: 0 } : dealFor(bundleN); // 套組優惠只算短袖 T 恤件數（data-bundle），長袖不折
       const goodsN = n - teeN; // T 恤一律免運；零錢包・帆布包・相框未滿 5 件收一筆運費
       const freeShip = goodsN === 0 || goodsN >= FREE_SHIP_MIN;
       const ship = n === 0 || freeShip ? 0 : SHIP;
