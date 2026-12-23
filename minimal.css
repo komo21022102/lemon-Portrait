@@ -645,3 +645,9 @@ a.fan-scene { text-decoration: none; }
 
 /* 設計頁：應援委託小提醒外框 */
 .fan-notice-card { border: 1.5px solid #c8c8c8 !important; }
+
+/* 設計頁：節日商品輪播 */
+.ds-holiday { min-width: 0; }
+.ds-holiday-slider { margin: 0; aspect-ratio: 1; background: #ececea; }
+.ds-holiday-slider .gp-slides img { width: 100%; height: 100%; object-fit: cover; }
+.ds-holiday .gp-dots { margin-top: 10px; }
