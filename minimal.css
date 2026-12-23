@@ -638,3 +638,7 @@ svg.fan-scene-ico { width: 76px; height: 76px; fill: none; stroke: #333; stroke-
 /* 設計頁：一頁式網站特色小標題粗體 */
 .ds-points b { font-weight: 700; }
 .ds-points b::before { font-weight: 400; }
+
+/* 設計頁：應援痛 T 卡片與情境卡同列 */
+a.fan-scene { text-decoration: none; }
+.fan-scene .fan-item-price { display: block; margin-top: 8px; }
