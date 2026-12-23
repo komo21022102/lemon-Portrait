@@ -642,3 +642,6 @@ svg.fan-scene-ico { width: 76px; height: 76px; fill: none; stroke: #333; stroke-
 /* 設計頁：應援痛 T 卡片與情境卡同列 */
 a.fan-scene { text-decoration: none; }
 .fan-scene .fan-item-price { display: block; margin-top: 8px; }
+
+/* 設計頁：應援委託小提醒外框 */
+.fan-notice-card { border: 1.5px solid #c8c8c8 !important; }
