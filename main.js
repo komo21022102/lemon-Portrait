@@ -231,8 +231,21 @@
     const thumbs = $$('.at-thumb[data-full]');
     const strip = $('.at-thumbs');
     const first = $('img', atTrack);
-    let cur = 0;
-    thumbs.slice(1).forEach((b) => {
+    let cur = 0, video = null, videoAt = -1;
+    thumbs.slice(1).forEach((b, k) => {
+      // 縮圖有 data-video：這一張放影片（靜音、滑到才載入播放）
+      if (b.dataset.video) {
+        video = document.createElement('video');
+        videoAt = k + 1;
+        video.muted = true; video.loop = true; video.playsInline = true;
+        video.setAttribute('playsinline', ''); video.setAttribute('muted', '');
+        video.preload = 'none';
+        video.poster = b.dataset.full;
+        video.src = b.dataset.video;
+        video.setAttribute('aria-label', b.getAttribute('aria-label'));
+        atTrack.appendChild(video);
+        return;
+      }
       const im = document.createElement('img');
       im.loading = 'lazy';
       im.width = first.getAttribute('width');
@@ -241,9 +254,32 @@
       im.src = b.dataset.full;
       atTrack.appendChild(im);
     });
+    let inView = true;
+    const playVideo = () => { const p = video.play(); if (p) p.catch(() => {}); };
+    const syncVideo = () => {
+      if (!video) return;
+      main.classList.toggle('is-video', cur === videoAt);
+      if (cur === videoAt && inView && !reduceMotion) playVideo(); else video.pause();
+    };
+    if (video) {
+      const badge = document.createElement('span');
+      badge.className = 'at-play';
+      badge.setAttribute('aria-hidden', 'true');
+      const snd = document.createElement('button');
+      snd.type = 'button';
+      snd.className = 'at-sound';
+      const label = () => { snd.textContent = video.muted ? '開聲音' : '關聲音'; };
+      snd.addEventListener('click', () => { video.muted = !video.muted; label(); if (video.paused) playVideo(); });
+      label();
+      main.append(badge, snd);
+      ['play', 'pause'].forEach((ev) => video.addEventListener(ev, () => main.classList.toggle('is-paused', video.paused)));
+      main.classList.add('is-paused');
+      new IntersectionObserver((en) => { inView = en[en.length - 1].isIntersecting; syncVideo(); }, { threshold: 0.3 }).observe(main);
+    }
     const mark = (i) => {
       if (i === cur) return;
       cur = i;
+      syncVideo();
       thumbs.forEach((b, k) => b.classList.toggle('is-active', k === i));
       $('.at-count', main).textContent = `${i + 1} / ${thumbs.length}`;
       const li = thumbs[i].parentElement;
@@ -284,7 +320,11 @@
       const to = cur + (dx < 0 ? 1 : -1);
       if (to >= 0 && to < thumbs.length) atGo(to);
     });
-    atTrack.addEventListener('click', (e) => { if (dragged) { dragged = false; e.stopPropagation(); } });
+    atTrack.addEventListener('click', (e) => {
+      if (dragged) { dragged = false; e.stopPropagation(); return; }
+      // 影片那張：點一下是播放／暫停，不開大圖
+      if (video && cur === videoAt) { e.stopPropagation(); if (video.paused) playVideo(); else video.pause(); }
+    });
   }
 
   /* ---------- Lightbox ---------- */
@@ -325,16 +365,18 @@
     }
     const thumb = e.target.closest('.at-thumb[data-full]');
     if (thumb) {
-      const thumbs = $$('.at-thumb[data-full]');
-      const i = thumbs.indexOf(thumb);
-      atGo(i);
-      // 單欄版面大圖在畫面外，直接開大圖瀏覽
-      if (matchMedia('(max-width: 860px)').matches) openLB(thumbs.map((b) => b.dataset.full), i);
+      atGo($$('.at-thumb[data-full]').indexOf(thumb));
+      const photos = $$('.at-thumb[data-full]:not([data-video])');
+      // 單欄版面大圖在畫面外：照片直接開大圖瀏覽，影片則捲回主圖播放
+      if (matchMedia('(max-width: 860px)').matches) {
+        if (thumb.dataset.video) $('.at-main').scrollIntoView({ block: 'center', behavior: reduceMotion ? 'auto' : 'smooth' });
+        else openLB(photos.map((b) => b.dataset.full), photos.indexOf(thumb));
+      }
       return;
     }
     if (e.target.closest('.at-track')) {
-      const thumbs = $$('.at-thumb[data-full]');
-      openLB(thumbs.map((b) => b.dataset.full), thumbs.findIndex((b) => b.classList.contains('is-active')));
+      const photos = $$('.at-thumb[data-full]:not([data-video])');
+      openLB(photos.map((b) => b.dataset.full), photos.findIndex((b) => b.classList.contains('is-active')));
       return;
     }
     const fam = e.target.closest('.f-card[data-full]');

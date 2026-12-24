@@ -656,9 +656,9 @@ a.fan-scene { text-decoration: none; }
 #packages .packs-desc { color: #dd5f0a; font-weight: 500; }
 @media (min-width: 561px) { #packages .pack-grid { grid-template-columns: minmax(0, 1fr); gap: 12px; max-width: 760px; margin-inline: auto; } }
 
-/* HOPE：印製位置說明圖（橫式）完整顯示；縮圖 8 張同列 */
+/* HOPE：印製位置說明圖（橫式）完整顯示；縮圖 8 張以上改每列 5 張 */
 .at-main img[src*="hope-layout"] { object-fit: contain; background: #fff; mix-blend-mode: normal; outline: 1px solid var(--line); outline-offset: -1px; }
-.at-thumbs:has(li:nth-child(8)) { grid-template-columns: repeat(8, minmax(0, 1fr)); }
+.at-thumbs:has(li:nth-child(8)) { grid-template-columns: repeat(5, minmax(0, 1fr)); }
 
 /* 藝術 T 恤主圖：左右滑動 */
 .at-main { cursor: default; }
@@ -670,3 +670,12 @@ a.fan-scene { text-decoration: none; }
 .at-main .gp-arrow { top: auto; bottom: 15px; margin-top: 0; }
 .at-main .gp-arrow.gp-prev { left: 14px; }
 .at-main .gp-arrow.gp-next { right: 14px; }
+
+/* 藝術 T 恤主圖裡的介紹影片 */
+.at-track video { flex: 0 0 100%; width: 100%; min-width: 0; aspect-ratio: 1100 / 1150; object-fit: cover; display: block; background: #1d2a4d; cursor: pointer; scroll-snap-align: start; scroll-snap-stop: always; }
+.at-play, .at-sound { display: none; }
+.at-main.is-video .at-sound { display: block; position: absolute; top: 12px; right: 12px; min-height: 44px; padding: 0 14px; background: rgba(40,40,40,.62); color: #fff; font-size: 13px; letter-spacing: .06em; cursor: pointer; }
+.at-main.is-video.is-paused .at-play, .at-thumb-video::after { content: ""; display: block; position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); border-radius: 50%; pointer-events: none; background: rgba(40,40,40,.62) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 6.500v11l9-5.500z' fill='%23fff'/%3E%3C/svg%3E") center / 70% no-repeat; }
+.at-main.is-video.is-paused .at-play { width: 68px; height: 68px; }
+.at-thumb-video { position: relative; }
+.at-thumb-video::after { width: 32px; height: 32px; }
