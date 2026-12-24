@@ -673,6 +673,7 @@ a.fan-scene { text-decoration: none; }
 
 /* 藝術 T 恤主圖裡的介紹影片 */
 .at-track video { flex: 0 0 100%; width: 100%; min-width: 0; aspect-ratio: 1100 / 1150; object-fit: cover; display: block; background: #1d2a4d; cursor: pointer; scroll-snap-align: start; scroll-snap-stop: always; }
+.at-main-wide .at-track video { aspect-ratio: 1; background: #5f86ab; }
 .at-play, .at-sound { display: none; }
 .at-main.is-video .at-sound { display: block; position: absolute; top: 12px; right: 12px; min-height: 44px; padding: 0 14px; background: rgba(40,40,40,.62); color: #fff; font-size: 13px; letter-spacing: .06em; cursor: pointer; }
 .at-main.is-video.is-paused .at-play, .at-thumb-video::after { content: ""; display: block; position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); border-radius: 50%; pointer-events: none; background: rgba(40,40,40,.62) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 6.500v11l9-5.500z' fill='%23fff'/%3E%3C/svg%3E") center / 70% no-repeat; }
