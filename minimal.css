@@ -655,3 +655,18 @@ a.fan-scene { text-decoration: none; }
 /* 周邊頁：T 恤套組說明橘字；剩三組改單欄 */
 #packages .packs-desc { color: #dd5f0a; font-weight: 500; }
 @media (min-width: 561px) { #packages .pack-grid { grid-template-columns: minmax(0, 1fr); gap: 12px; max-width: 760px; margin-inline: auto; } }
+
+/* HOPE：印製位置說明圖（橫式）完整顯示；縮圖 8 張同列 */
+.at-main img[src*="hope-layout"] { object-fit: contain; background: #fff; mix-blend-mode: normal; outline: 1px solid var(--line); outline-offset: -1px; }
+.at-thumbs:has(li:nth-child(8)) { grid-template-columns: repeat(8, minmax(0, 1fr)); }
+
+/* 藝術 T 恤主圖：左右滑動 */
+.at-main { cursor: default; }
+.at-track { display: flex; gap: 4px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; cursor: zoom-in; user-select: none; -webkit-user-select: none; }
+.at-track::-webkit-scrollbar { display: none; }
+.at-track img { flex: 0 0 100%; min-width: 0; scroll-snap-align: start; scroll-snap-stop: always; }
+.at-track:focus-visible { outline: 2px solid #333; outline-offset: 2px; }
+.at-view, .at-count { pointer-events: none; }
+.at-main .gp-arrow { top: auto; bottom: 15px; margin-top: 0; }
+.at-main .gp-arrow.gp-prev { left: 14px; }
+.at-main .gp-arrow.gp-next { right: 14px; }

@@ -223,6 +223,70 @@
     });
   }));
 
+  /* ---------- 藝術 T 恤主圖：左右滑動、箭頭、滑鼠拖曳，和縮圖同步 ---------- */
+  let atGo = () => {};
+  const atTrack = $('.at-track');
+  if (atTrack) {
+    const main = atTrack.closest('.at-main');
+    const thumbs = $$('.at-thumb[data-full]');
+    const strip = $('.at-thumbs');
+    const first = $('img', atTrack);
+    let cur = 0;
+    thumbs.slice(1).forEach((b) => {
+      const im = document.createElement('img');
+      im.loading = 'lazy';
+      im.width = first.getAttribute('width');
+      im.height = first.getAttribute('height');
+      im.alt = b.getAttribute('aria-label').replace('看大圖：', '');
+      im.src = b.dataset.full;
+      atTrack.appendChild(im);
+    });
+    const mark = (i) => {
+      if (i === cur) return;
+      cur = i;
+      thumbs.forEach((b, k) => b.classList.toggle('is-active', k === i));
+      $('.at-count', main).textContent = `${i + 1} / ${thumbs.length}`;
+      const li = thumbs[i].parentElement;
+      strip.scrollTo({ left: li.offsetLeft - strip.offsetLeft - li.offsetWidth, behavior: 'smooth' });
+    };
+    const step = () => Math.max(1, atTrack.scrollWidth - atTrack.clientWidth) / Math.max(1, thumbs.length - 1); // 一張的距離（含照片間距）
+    const sync = () => mark(Math.max(0, Math.min(thumbs.length - 1, Math.round(atTrack.scrollLeft / step()))));
+    atGo = (i) => {
+      const n = (i + thumbs.length) % thumbs.length;
+      const near = Math.abs(n - cur) === 1 && !reduceMotion;
+      atTrack.scrollTo({ left: n * step(), behavior: near ? 'smooth' : 'instant' });
+      if (!near) mark(n);
+    };
+    atTrack.addEventListener('scroll', () => requestAnimationFrame(sync), { passive: true });
+    addEventListener('resize', () => atTrack.scrollTo({ left: cur * step(), behavior: 'instant' }));
+    [['prev', '上一張', -1], ['next', '下一張', 1]].forEach(([cls, label, dir]) => {
+      const a = document.createElement('button');
+      a.type = 'button';
+      a.className = 'gp-arrow gp-' + cls;
+      a.setAttribute('aria-label', label);
+      a.addEventListener('click', () => atGo(cur + dir));
+      main.appendChild(a);
+    });
+    atTrack.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowLeft') { e.preventDefault(); atGo(cur - 1); }
+      if (e.key === 'ArrowRight') { e.preventDefault(); atGo(cur + 1); }
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); atTrack.click(); }
+    });
+    // 滑鼠拖曳：超過 40px 換張，並擋掉放開時的「點一下放大」
+    let downX = null, dragged = false;
+    atTrack.addEventListener('pointerdown', (e) => { dragged = false; downX = e.pointerType === 'mouse' && e.button === 0 ? e.clientX : null; });
+    addEventListener('pointerup', (e) => {
+      if (downX === null) return;
+      const dx = e.clientX - downX;
+      downX = null;
+      if (Math.abs(dx) < 40) return;
+      dragged = true;
+      const to = cur + (dx < 0 ? 1 : -1);
+      if (to >= 0 && to < thumbs.length) atGo(to);
+    });
+    atTrack.addEventListener('click', (e) => { if (dragged) { dragged = false; e.stopPropagation(); } });
+  }
+
   /* ---------- Lightbox ---------- */
   const lb = $('#lightbox');
   if (lb) {
@@ -262,17 +326,13 @@
     const thumb = e.target.closest('.at-thumb[data-full]');
     if (thumb) {
       const thumbs = $$('.at-thumb[data-full]');
-      const main = $('.at-main');
       const i = thumbs.indexOf(thumb);
-      thumbs.forEach((b) => b.classList.toggle('is-active', b === thumb));
-      $('img', main).src = thumb.dataset.full;
-      $('img', main).alt = thumb.getAttribute('aria-label').replace('看大圖：', '');
-      $('.at-count', main).textContent = `${i + 1} / ${thumbs.length}`;
+      atGo(i);
       // 單欄版面大圖在畫面外，直接開大圖瀏覽
       if (matchMedia('(max-width: 860px)').matches) openLB(thumbs.map((b) => b.dataset.full), i);
       return;
     }
-    if (e.target.closest('.at-main')) {
+    if (e.target.closest('.at-track')) {
       const thumbs = $$('.at-thumb[data-full]');
       openLB(thumbs.map((b) => b.dataset.full), thumbs.findIndex((b) => b.classList.contains('is-active')));
       return;
