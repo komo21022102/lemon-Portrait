@@ -683,3 +683,9 @@ a.fan-scene { text-decoration: none; }
 /* 圖片底部有文字說明的那張：箭頭移到中間、頁碼移到右上，不蓋住文字 */
 .at-detail:has(.at-thumb.is-active[data-full*="dream-scene-front"]) .gp-arrow { bottom: auto; top: 50%; margin-top: -20px; }
 .at-detail:has(.at-thumb.is-active[data-full*="dream-scene-front"]) .at-count { bottom: auto; top: 12px; left: auto; right: 12px; transform: none; }
+
+/* 藝術 T 恤：表單訂購（主）＋ LINE 詢問（次） */
+.at-buy { display: grid; grid-template-columns: 1.4fr 1fr; gap: 10px; margin-top: 28px; }
+.at-buy .btn { margin-top: 0; white-space: nowrap; padding-inline: 14px; }
+.at-buy .btn-outline-navy { background: #fff; color: #333; border: 1px solid #333 !important; }
+@media (hover: hover) { .at-buy .btn-outline-navy:hover { background: #333; color: #fff; } }
