@@ -538,7 +538,7 @@ body { padding-top: 105px; }
 .at-gallery { position: relative; }
 @media (min-width: 861px) { .at-gallery:has(.at-main) { position: sticky; } }
 @media (max-width: 600px) { .at-view { left: 11px; top: 6px; font-size: 11.5px; letter-spacing: .04em; } }
-.at-main-wide img { aspect-ratio: 1200 / 1107; }
+.at-main-wide img { aspect-ratio: 1; }
 .at-main img[src*="dream-art"], .at-thumb img[src*="dream-tee"] { object-fit: contain; }
 .at-shots > .at-shots-note { margin: 8px 0 0; font-size: 12px; }
 
@@ -657,7 +657,7 @@ a.fan-scene { text-decoration: none; }
 @media (min-width: 561px) { #packages .pack-grid { grid-template-columns: minmax(0, 1fr); gap: 12px; max-width: 760px; margin-inline: auto; } }
 
 /* HOPE：印製位置說明圖（橫式）完整顯示；縮圖 8 張以上改每列 5 張 */
-.at-main img[src*="hope-layout"] { object-fit: contain; background: #fff; mix-blend-mode: normal; outline: 1px solid var(--line); outline-offset: -1px; }
+.at-main img:is([src*="hope-layout"], [src*="dream-layout"], [src*="dream-spec"]) { object-fit: contain; background: #fff; mix-blend-mode: normal; outline: 1px solid var(--line); outline-offset: -1px; }
 .at-thumbs:has(li:nth-child(8)) { grid-template-columns: repeat(5, minmax(0, 1fr)); }
 
 /* 藝術 T 恤主圖：左右滑動 */
@@ -679,3 +679,7 @@ a.fan-scene { text-decoration: none; }
 .at-main.is-video.is-paused .at-play { width: 68px; height: 68px; }
 .at-thumb-video { position: relative; }
 .at-thumb-video::after { width: 32px; height: 32px; }
+.at-main img[src*="dream-scene"] { mix-blend-mode: normal; }
+/* 圖片底部有文字說明的那張：箭頭移到中間、頁碼移到右上，不蓋住文字 */
+.at-detail:has(.at-thumb.is-active[data-full*="dream-scene-front"]) .gp-arrow { bottom: auto; top: 50%; margin-top: -20px; }
+.at-detail:has(.at-thumb.is-active[data-full*="dream-scene-front"]) .at-count { bottom: auto; top: 12px; left: auto; right: 12px; transform: none; }

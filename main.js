@@ -294,7 +294,13 @@
       if (!near) mark(n);
     };
     atTrack.addEventListener('scroll', () => requestAnimationFrame(sync), { passive: true });
-    addEventListener('resize', () => atTrack.scrollTo({ left: cur * step(), behavior: 'instant' }));
+    // 只在寬度改變時重新定位（手機網址列收合只改高度，不要打斷滑動）
+    let trackW = atTrack.clientWidth;
+    addEventListener('resize', () => {
+      if (atTrack.clientWidth === trackW) return;
+      trackW = atTrack.clientWidth;
+      atTrack.scrollTo({ left: cur * step(), behavior: 'instant' });
+    });
     [['prev', '上一張', -1], ['next', '下一張', 1]].forEach(([cls, label, dir]) => {
       const a = document.createElement('button');
       a.type = 'button';
