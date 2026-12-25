@@ -69,6 +69,31 @@
   <link rel="stylesheet" href="styles.css?v=202" />
   <link rel="stylesheet" href="hig-refresh.css?v=27" />
   <link rel="stylesheet" href="minimal.css?v=66" />
+  <style>
+    .at-real-gallery { max-width: 1080px; margin: clamp(40px, 6vw, 64px) auto 0; }
+    .at-real-gallery h2 { margin: 0 0 14px; text-align: center; color: var(--muted, #777); font-size: 13px; font-weight: 400; letter-spacing: .16em; }
+    .at-real-grid { display: grid; grid-auto-flow: column; grid-auto-columns: calc((100% - 86px) / 6.12); gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: thin; padding-bottom: 8px; }
+    .at-real-thumb { display: block; scroll-snap-align: start; aspect-ratio: 1; overflow: hidden; background: #f5f5f4; cursor: zoom-in; }
+    .at-real-thumb img { display: block; width: 100%; height: 100%; object-fit: cover; transition: opacity .25s ease; }
+    .at-real-thumb:hover img { opacity: .85; }
+    .at-real-thumb:focus-visible { outline: 2px solid #2d4970; outline-offset: 3px; }
+    .at-real-gallery + .at-real-dialog + .at-sec { margin-top: clamp(32px, 5vw, 52px); }
+    .at-real-dialog { padding: 0; border: none; background: transparent; width: min(90vw, 720px); max-height: 88dvh; margin: auto; overflow: visible; }
+    .at-real-dialog::backdrop { background: rgba(16, 21, 29, .86); }
+    .at-real-dialog img { display: block; width: 100%; max-height: 82dvh; object-fit: contain; }
+    .at-real-close { position: absolute; right: 0; top: -40px; background: transparent; color: #fff; border: 0; font-size: 32px; line-height: 1; width: 36px; height: 36px; cursor: pointer; }
+    .at-real-controls { display: flex; align-items: center; justify-content: center; gap: 12px; margin-top: 8px; }
+    .at-real-controls button { display: grid; place-items: center; border: 1px solid var(--line, #ddd); border-radius: 50%; width: 28px; height: 28px; background: #fff; color: #555; font-size: 21px; line-height: 1; cursor: pointer; }
+    .at-real-controls button:disabled { opacity: .35; cursor: default; }
+    .at-real-hint { display: block; margin: 0; text-align: center; font-size: 11px; letter-spacing: .08em; color: var(--muted, #777); }
+    @media (max-width: 760px) {
+      .at-real-grid { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: calc((100% - 24px) / 3.12); gap: 9px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: thin; padding-bottom: 8px; }
+      .at-real-thumb { scroll-snap-align: start; }
+      .at-real-hint { display: block; }
+    }
+    @media (max-width: 480px) { .at-real-gallery { margin-top: 34px; } .at-real-gallery h2 { margin-bottom: 12px; font-size: 12px; } }
+    @media (prefers-reduced-motion: reduce) { .at-real-thumb img { transition: none; } }
+  </style>
 </head>
 <body class="page-goods page-art">
   <a class="skip-link" href="#main">跳到主要內容</a>
@@ -153,6 +178,49 @@
           </ul>
         </section>
 
+        <!-- 實品照片縮圖展示 -->
+        <section class="at-real-gallery" aria-labelledby="at-real-gallery-title">
+          <h2 id="at-real-gallery-title">實品照片</h2>
+          <div class="at-real-grid">
+            <a class="at-real-thumb" href="assets/art/real-hope-01.webp" aria-label="放大《希望 HOPE》實品照片">
+              <img src="assets/art/real-hope-01.webp" alt="希望 HOPE 淡粉色實品" width="1200" height="1200" loading="lazy" />
+            </a>
+            <a class="at-real-thumb" href="assets/art/real-hope-02.webp" aria-label="放大《希望 HOPE》印花細節">
+              <img src="assets/art/real-hope-02.webp" alt="希望 HOPE 印花與客製手寫字細節" width="1200" height="1200" loading="lazy" />
+            </a>
+            <a class="at-real-thumb" href="assets/art/real-dream-01.webp" aria-label="放大《夢想 DREAM》實品照片">
+              <img src="assets/art/real-dream-01.webp" alt="夢想 DREAM 灰色實品" width="1200" height="1200" loading="lazy" />
+            </a>
+            <a class="at-real-thumb" href="assets/art/real-collar-01.webp" aria-label="放大衣領及車縫細節">
+              <img src="assets/art/real-collar-01.webp" alt="厚磅棉T衣領及車縫細節" width="1200" height="1200" loading="lazy" />
+            </a>
+            <a class="at-real-thumb" href="assets/art/real-dream-02.webp" aria-label="放大《夢想 DREAM》印花細節">
+              <img src="assets/art/real-dream-02.webp" alt="夢想 DREAM 印花與品牌標誌細節" width="1200" height="1200" loading="lazy" />
+            </a>
+            <a class="at-real-thumb" href="assets/art/real-dream-03.webp" aria-label="放大《夢想 DREAM》深色實品">
+              <img src="assets/art/real-dream-03.webp" alt="夢想 DREAM 深色實品" width="1200" height="1200" loading="lazy" />
+            </a>
+            <a class="at-real-thumb" href="assets/art/real-hope-03.webp" aria-label="放大《希望 HOPE》深藍色印花細節">
+              <img src="assets/art/real-hope-03.webp" alt="希望 HOPE 深藍色衣身與印花細節" width="1142" height="1200" loading="lazy" />
+            </a>
+            <a class="at-real-thumb" href="assets/art/real-collar-02.webp" aria-label="放大深藍色衣領細節">
+              <img src="assets/art/real-collar-02.webp" alt="深藍色厚磅棉T衣領車縫細節" width="1142" height="1200" loading="lazy" />
+            </a>
+            <a class="at-real-thumb" href="assets/art/real-seam-01.webp" aria-label="放大衣服布料與下襬車縫">
+              <img src="assets/art/real-seam-01.webp" alt="厚磅棉T布料與下襬車縫細節" width="1142" height="1200" loading="lazy" />
+            </a>
+          </div>
+          <div class="at-real-controls">
+            <button class="at-real-prev" type="button" aria-label="上一組實品照片">‹</button>
+            <p class="at-real-hint">左右滑動查看更多 · 點擊照片放大</p>
+            <button class="at-real-next" type="button" aria-label="下一組實品照片">›</button>
+          </div>
+        </section>
+        <dialog class="at-real-dialog" id="at-real-dialog" aria-label="實品照片放大預覽">
+          <button class="at-real-close" type="button" aria-label="關閉照片">×</button>
+          <img alt="" />
+        </dialog>
+
         <section class="at-sec" aria-labelledby="at-news-title">
           <header class="mn-head"><p class="mn-en">NEWS</p><h2 class="mn-title" id="at-news-title">最新消息</h2></header>
           <!-- 新消息加在最上面 -->
@@ -203,5 +271,32 @@
   </button>
 
   <script src="main.js?v=112" defer></script>
+  <script>
+    (() => {
+      const grid = document.querySelector('.at-real-grid');
+      const prev = document.querySelector('.at-real-prev');
+      const next = document.querySelector('.at-real-next');
+      if (grid && prev && next) {
+        const sync = () => { prev.disabled = grid.scrollLeft <= 1; next.disabled = grid.scrollLeft + grid.clientWidth >= grid.scrollWidth - 1; };
+        const move = direction => grid.scrollBy({left: direction * grid.clientWidth, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'});
+        prev.addEventListener('click', () => move(-1)); next.addEventListener('click', () => move(1));
+        grid.addEventListener('scroll', sync, {passive:true}); window.addEventListener('resize', sync); sync();
+      }
+      const dialog = document.getElementById('at-real-dialog');
+      if (!dialog || typeof dialog.showModal !== 'function') return;
+      const photo = dialog.querySelector('img');
+      document.querySelectorAll('.at-real-thumb').forEach(thumb => {
+        thumb.addEventListener('click', event => {
+          event.preventDefault();
+          photo.src = thumb.href;
+          photo.alt = thumb.querySelector('img').alt;
+          dialog.showModal();
+        });
+      });
+      dialog.querySelector('.at-real-close').addEventListener('click', () => dialog.close());
+      dialog.addEventListener('click', event => { if (event.target === dialog) dialog.close(); });
+    })();
+  </script>
 </body>
 </html>
+
