@@ -697,3 +697,6 @@ a.fan-scene { text-decoration: none; }
   .at-specs .at-swatches:has(> li:nth-child(4)) i { width: 32px; height: 32px; }
   .at-specs .at-swatches:has(> li:nth-child(4)) span { font-size: 11.5px; letter-spacing: 0; white-space: nowrap; }
 }
+
+/* 故事頁：影片貼文的連結（自動更新產生的卡片） */
+.ig-watch { position: absolute; left: 12px; top: 12px; display: inline-flex; align-items: center; min-height: 36px; padding: 0 14px; background: rgba(40,40,40,.68); color: #fff; font-size: 13px; letter-spacing: .06em; text-decoration: none; }

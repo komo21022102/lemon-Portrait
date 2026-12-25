@@ -1,0 +1,45 @@
+name: 故事頁自動更新（Instagram）
+
+on:
+  schedule:
+    - cron: '17 1 * * *'   # 每天台灣時間 09:17
+  workflow_dispatch:        # Actions 頁面也可以手動執行
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: ig-stories
+
+jobs:
+  sync:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      HAS_TOKEN: ${{ secrets.IG_TOKEN != '' }}
+    steps:
+      - uses: actions/checkout@v7
+      - name: 安裝圖片工具
+        if: env.HAS_TOKEN == 'true'
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq webp
+      - name: 抓新貼文
+        env:
+          IG_TOKEN: ${{ secrets.IG_TOKEN }}
+          IG_TAG: ${{ vars.IG_TAG }}
+        run: node .github/ig-sync/sync.mjs
+      - name: 存檔並發布
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add stories.html assets/stories .github/ig-sync/state.json
+          if git diff --cached --quiet; then echo "沒有新內容"; exit 0; fi
+          site=$(git diff --cached --name-only -- stories.html assets/stories)
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -q -m "故事頁：自動同步 Instagram"
+          git pull -q --rebase origin main
+          git push -q origin HEAD:main
+          # 機器人的推送不會觸發 GitHub Pages，要另外請它重建
+          if [ -n "$site" ]; then gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds" --silent; fi
