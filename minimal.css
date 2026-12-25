@@ -700,3 +700,12 @@ a.fan-scene { text-decoration: none; }
 
 /* 故事頁：影片貼文的連結（自動更新產生的卡片） */
 .ig-watch { position: absolute; left: 12px; top: 12px; display: inline-flex; align-items: center; min-height: 36px; padding: 0 14px; background: rgba(40,40,40,.68); color: #fff; font-size: 13px; letter-spacing: .06em; text-decoration: none; }
+
+/* 商品頁顏色圓圈可點選：切換到該色的正反面圖 */
+.at-swatch button { display: block; min-width: 44px; padding: 0; border: 0; background: none; font: inherit; color: inherit; letter-spacing: inherit; cursor: pointer; }
+.at-swatch button i { transition: outline-color .2s; outline: 1.5px solid transparent; outline-offset: 3px; }
+@media (hover: hover) { .at-swatch button:hover i { outline-color: #bbb; } }
+.at-swatch button[aria-pressed="true"] i { outline-color: #333; }
+.at-swatch button[aria-pressed="true"] span { color: #333; }
+.at-swatch button:focus-visible { outline: 2px solid #333; outline-offset: 6px; }
+.at-color-name { color: #333; }

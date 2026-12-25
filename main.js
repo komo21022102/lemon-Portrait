@@ -276,10 +276,26 @@
       main.classList.add('is-paused');
       new IntersectionObserver((en) => { inView = en[en.length - 1].isIntersecting; syncVideo(); }, { threshold: 0.3 }).observe(main);
     }
+    // 顏色圓圈：點了切到那個顏色的正反面圖；滑到某色的圖時，圓圈也跟著標示
+    const swatches = $$('.at-swatch [data-shot]').map((btn) => ({ btn, at: thumbs.findIndex((b) => b.dataset.full.split('?')[0].endsWith('/' + btn.dataset.shot)) })).filter((s) => s.at > -1);
+    const pickColor = (i) => {
+      const on = swatches.find((s) => s.at === i);
+      if (!on) return;
+      swatches.forEach((s) => s.btn.setAttribute('aria-pressed', String(s === on)));
+      $('.at-color-name').textContent = '：' + on.btn.textContent.trim();
+    };
+    swatches.forEach((s) => s.btn.addEventListener('click', () => {
+      pickColor(s.at);
+      atGo(s.at);
+      // 手機版大圖在上方：看不到大半時捲回去，才看得到換了顏色
+      const r = main.getBoundingClientRect();
+      if (Math.min(r.bottom, innerHeight) - Math.max(r.top, 0) < r.height * 0.6) main.scrollIntoView({ block: 'center', behavior: reduceMotion ? 'auto' : 'smooth' });
+    }));
     const mark = (i) => {
       if (i === cur) return;
       cur = i;
       syncVideo();
+      pickColor(i);
       thumbs.forEach((b, k) => b.classList.toggle('is-active', k === i));
       $('.at-count', main).textContent = `${i + 1} / ${thumbs.length}`;
       const li = thumbs[i].parentElement;
