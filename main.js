@@ -385,6 +385,14 @@
       openLB(photos.map((b) => b.dataset.full), photos.findIndex((b) => b.classList.contains('is-active')));
       return;
     }
+    // 藝術 T 恤列表頁的實品照片：連結改成在同一個大圖視窗裡左右切換
+    const tee = e.target.closest('.at-real-thumb');
+    if (tee) {
+      e.preventDefault();
+      const list = $$('.at-real-thumb');
+      openLB(list.map((a) => a.href), list.indexOf(tee));
+      return;
+    }
     const fam = e.target.closest('.f-card[data-full]');
     if (fam) {
       const list = $$('.f-card[data-full]').map((c) => c.dataset.full);

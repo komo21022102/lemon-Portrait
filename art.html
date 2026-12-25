@@ -77,11 +77,7 @@
     .at-real-thumb img { display: block; width: 100%; height: 100%; object-fit: cover; transition: opacity .25s ease; }
     .at-real-thumb:hover img { opacity: .85; }
     .at-real-thumb:focus-visible { outline: 2px solid #2d4970; outline-offset: 3px; }
-    .at-real-gallery + .at-real-dialog + .at-sec { margin-top: clamp(32px, 5vw, 52px); }
-    .at-real-dialog { padding: 0; border: none; background: transparent; width: min(90vw, 720px); max-height: 88dvh; margin: auto; overflow: visible; }
-    .at-real-dialog::backdrop { background: rgba(16, 21, 29, .86); }
-    .at-real-dialog img { display: block; width: 100%; max-height: 82dvh; object-fit: contain; }
-    .at-real-close { position: absolute; right: 0; top: -40px; background: transparent; color: #fff; border: 0; font-size: 32px; line-height: 1; width: 36px; height: 36px; cursor: pointer; }
+    .at-real-gallery + .at-sec { margin-top: clamp(32px, 5vw, 52px); }
     .at-real-controls { display: flex; align-items: center; justify-content: center; gap: 12px; margin-top: 8px; }
     .at-real-controls button { display: grid; place-items: center; border: 1px solid var(--line, #ddd); border-radius: 50%; width: 28px; height: 28px; background: #fff; color: #555; font-size: 21px; line-height: 1; cursor: pointer; }
     .at-real-controls button:disabled { opacity: .35; cursor: default; }
@@ -216,10 +212,6 @@
             <button class="at-real-next" type="button" aria-label="下一組實品照片">›</button>
           </div>
         </section>
-        <dialog class="at-real-dialog" id="at-real-dialog" aria-label="實品照片放大預覽">
-          <button class="at-real-close" type="button" aria-label="關閉照片">×</button>
-          <img alt="" />
-        </dialog>
 
         <section class="at-sec" aria-labelledby="at-news-title">
           <header class="mn-head"><p class="mn-en">NEWS</p><h2 class="mn-title" id="at-news-title">最新消息</h2></header>
@@ -234,6 +226,14 @@
       </div>
     </section>
   </main>
+
+  <div class="lightbox lightbox-real" id="lightbox" hidden aria-modal="true" role="dialog" aria-label="實品照片大圖">
+    <button class="lb-close" aria-label="關閉">×</button>
+    <button class="lb-prev" aria-label="上一張">‹</button>
+    <figure><img alt="" /></figure>
+    <button class="lb-next" aria-label="下一張">›</button>
+    <p class="lb-count"></p>
+  </div>
 
   <!-- ============ Footer ============ -->
   <footer class="site-footer">
@@ -270,7 +270,7 @@
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 14l6-6 6 6"/></svg>
   </button>
 
-  <script src="main.js?v=112" defer></script>
+  <script src="main.js?v=113" defer></script>
   <script>
     (() => {
       const grid = document.querySelector('.at-real-grid');
@@ -282,19 +282,6 @@
         prev.addEventListener('click', () => move(-1)); next.addEventListener('click', () => move(1));
         grid.addEventListener('scroll', sync, {passive:true}); window.addEventListener('resize', sync); sync();
       }
-      const dialog = document.getElementById('at-real-dialog');
-      if (!dialog || typeof dialog.showModal !== 'function') return;
-      const photo = dialog.querySelector('img');
-      document.querySelectorAll('.at-real-thumb').forEach(thumb => {
-        thumb.addEventListener('click', event => {
-          event.preventDefault();
-          photo.src = thumb.href;
-          photo.alt = thumb.querySelector('img').alt;
-          dialog.showModal();
-        });
-      });
-      dialog.querySelector('.at-real-close').addEventListener('click', () => dialog.close());
-      dialog.addEventListener('click', event => { if (event.target === dialog) dialog.close(); });
     })();
   </script>
 </body>
