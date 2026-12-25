@@ -690,3 +690,10 @@ a.fan-scene { text-decoration: none; }
 .at-buy .btn { margin-top: 0; white-space: nowrap; padding-inline: 14px; }
 .at-buy .btn-outline-navy { background: #fff; color: #333; border: 1px solid #333 !important; }
 @media (hover: hover) { .at-buy .btn-outline-navy:hover { background: #333; color: #fff; } }
+
+/* 衣服細節有四個顏色時，手機維持一排 */
+@media (max-width: 560px) {
+  .at-specs .at-swatches:has(> li:nth-child(4)) { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; }
+  .at-specs .at-swatches:has(> li:nth-child(4)) i { width: 32px; height: 32px; }
+  .at-specs .at-swatches:has(> li:nth-child(4)) span { font-size: 11.5px; letter-spacing: 0; white-space: nowrap; }
+}
