@@ -709,3 +709,6 @@ a.fan-scene { text-decoration: none; }
 .at-swatch button[aria-pressed="true"] span { color: #333; }
 .at-swatch button:focus-visible { outline: 2px solid #333; outline-offset: 6px; }
 .at-color-name { color: #333; }
+
+/* 故事頁：IG 按鈕放在開頭說明下方，和下面的卡片拉開距離 */
+.story-intro .ig-more { margin: clamp(24px, 2.6vw, 32px) 0 clamp(32px, 3.4vw, 44px); }
