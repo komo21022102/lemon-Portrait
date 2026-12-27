@@ -539,7 +539,7 @@ body { padding-top: 105px; }
 @media (min-width: 861px) { .at-gallery:has(.at-main) { position: sticky; } }
 @media (max-width: 600px) { .at-view { left: 11px; top: 6px; font-size: 11.5px; letter-spacing: .04em; } }
 .at-main-wide img { aspect-ratio: 1; }
-.at-main img[src*="dream-art"], .at-thumb img[src*="dream-tee"] { object-fit: contain; }
+.at-main img[src*="dream-art"], .at-main img[src*="brave-art"], .at-thumb img[src*="dream-tee"] { object-fit: contain; }
 .at-shots > .at-shots-note { margin: 8px 0 0; font-size: 12px; }
 
 /* 首頁周邊四格：圖片區高度減半，插圖大小盡量維持 */
@@ -657,7 +657,7 @@ a.fan-scene { text-decoration: none; }
 @media (min-width: 561px) { #packages .pack-grid { grid-template-columns: minmax(0, 1fr); gap: 12px; max-width: 760px; margin-inline: auto; } }
 
 /* HOPE：印製位置說明圖（橫式）完整顯示；縮圖 8 張以上改每列 5 張 */
-.at-main img:is([src*="hope-layout"], [src*="dream-layout"], [src*="dream-spec"]) { object-fit: contain; background: #fff; mix-blend-mode: normal; outline: 1px solid var(--line); outline-offset: -1px; }
+.at-main img:is([src*="hope-layout"], [src*="dream-layout"], [src*="dream-spec"], [src*="brave-spec"]) { object-fit: contain; background: #fff; mix-blend-mode: normal; outline: 1px solid var(--line); outline-offset: -1px; }
 .at-thumbs:has(li:nth-child(8)) { grid-template-columns: repeat(5, minmax(0, 1fr)); }
 
 /* 藝術 T 恤主圖：左右滑動 */
@@ -680,7 +680,7 @@ a.fan-scene { text-decoration: none; }
 .at-main.is-video.is-paused .at-play { width: 68px; height: 68px; }
 .at-thumb-video { position: relative; }
 .at-thumb-video::after { width: 32px; height: 32px; }
-.at-main img[src*="dream-scene"] { mix-blend-mode: normal; }
+.at-main img:is([src*="dream-scene"], [src*="brave-scene"]) { mix-blend-mode: normal; }
 /* 圖片底部有文字說明的那張：箭頭移到中間、頁碼移到右上，不蓋住文字 */
 .at-detail:has(.at-thumb.is-active[data-full*="dream-scene-front"]) .gp-arrow { bottom: auto; top: 50%; margin-top: -20px; }
 .at-detail:has(.at-thumb.is-active[data-full*="dream-scene-front"]) .at-count { bottom: auto; top: 12px; left: auto; right: 12px; transform: none; }
@@ -712,3 +712,12 @@ a.fan-scene { text-decoration: none; }
 
 /* 故事頁：IG 按鈕放在開頭說明下方，和下面的卡片拉開距離 */
 .story-intro .ig-more { margin: clamp(24px, 2.6vw, 32px) 0 clamp(32px, 3.4vw, 44px); }
+
+/* 藝術 T 三款並排置中；商品頁「其他款式」兩款 */
+@media (min-width: 861px) { .at-cards:has(> li:nth-child(3):last-child) { grid-template-columns: repeat(3, minmax(0, 340px)); justify-content: center; gap: 28px clamp(20px, 3.4vw, 48px); } }
+.at-grid-2 { grid-template-columns: repeat(2, minmax(0, 340px)); justify-content: center; }
+/* 《勇氣 BRAVE》白色衣服：用白底細框，不套灰底相乘，白色才不會變灰 */
+.at-main img[src*="/brave-"], .at-thumb img[src*="/brave-"], .at-item-img img[src*="/brave-"] { mix-blend-mode: normal; }
+.at-main img:is([src*="brave-back"], [src*="brave-sweat"]) { object-fit: contain; background: #fff; outline: 1px solid var(--line); outline-offset: -1px; }
+.at-item-img img[src*="brave-tee"], .at-thumb img:is([src*="brave-back"], [src*="brave-sweat"], [src*="brave-spec"]) { background: #fff; outline: 1px solid var(--line); outline-offset: -1px; }
+.at-item-img img[src*="brave-tee"] { object-fit: contain; }
