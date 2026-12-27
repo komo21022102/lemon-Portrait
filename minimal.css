@@ -750,3 +750,6 @@ a.fan-scene { text-decoration: none; }
 /* BRAVE 各色正反面圖：完整顯示 */
 .at-main img[src*="brave-layout"] { object-fit: contain; background: #fff; outline: 1px solid var(--line); outline-offset: -1px; }
 .at-thumb img[src*="brave-layout"] { background: #fff; outline: 1px solid var(--line); outline-offset: -1px; }
+/* HOPE、DREAM 的長袖大學T：白底細框、完整顯示（與 BRAVE 相同） */
+:is(.at-main, .at-thumb) img[src*="-sweat-"] { mix-blend-mode: normal; background: #fff; outline: 1px solid var(--line); outline-offset: -1px; }
+.at-main img[src*="-sweat-"] { object-fit: contain; }
