@@ -768,3 +768,12 @@ html:has(.size-pop[open]) { overflow: hidden; }
 @media (max-width: 760px) { .size-pop-body { grid-template-columns: 1fr; gap: 14px; padding: 14px; } }
 /* 商品頁下方只留注意事項：置中成一欄 */
 .at-notes-box { width: fit-content; max-width: 100%; margin-inline: auto; }
+/* 商品頁價格：短袖、長袖兩行，價格對齊 */
+.at-price-list { display: grid; grid-template-columns: max-content max-content; gap: 2px 1.1em; padding: 0; list-style: none; }
+.at-price-list li { display: contents; }
+/* 尺寸詳情：靠近「尺寸」，黑底白字 */
+.at-opt-head { justify-content: flex-start; gap: 14px; }
+.at-size-more, .at-size-more:hover { padding: 5px 13px; background: #333; color: #fff; font-size: 13px; line-height: 1.5; text-decoration: none; }
+.at-size-more { position: relative; transition: background .2s var(--ease); }
+.at-size-more:hover { background: #000; }
+.at-size-more::after { content: ""; position: absolute; inset: -8px 0; }
