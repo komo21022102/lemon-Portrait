@@ -734,3 +734,14 @@ a.fan-scene { text-decoration: none; }
 .tee-more .btn { margin: 0; }
 @media (max-width: 640px) { .tee-row a > span { margin-top: 6px; font-size: 12.5px; letter-spacing: .04em; } }
 @media (prefers-reduced-motion: reduce) { .tee-row a:hover img { transform: none; } }
+/* 標題右上角的小對話框 */
+.tee-head { position: relative; display: inline-block; }
+.tee-bubble { position: absolute; left: calc(100% - 8px); bottom: calc(100% - 6px); margin: 0; padding: 6px 14px; border-radius: 16px; background: var(--logo-green); color: #222; font-size: 13px; line-height: 1.5; letter-spacing: .04em; white-space: nowrap; }
+.tee-bubble::after { content: ""; position: absolute; left: 16px; top: calc(100% - 3px); width: 14px; height: 12px; background: inherit; clip-path: polygon(0 0, 100% 0, 0 100%); }
+.tee-bubble b { font-size: 15px; font-weight: 700; letter-spacing: .02em; }
+@media (max-width: 760px) {
+  .tee-strip { padding-top: 62px; }
+  .tee-bubble { left: auto; right: -34px; bottom: calc(100% + 6px); padding: 5px 12px; font-size: 12px; }
+  .tee-bubble::after { left: 22px; }
+  .tee-bubble b { font-size: 13.5px; }
+}
