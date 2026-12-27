@@ -837,6 +837,14 @@
   document.addEventListener('dragstart', (e) => { if (isProtected(e.target)) e.preventDefault(); });
   $$('img').forEach((img) => img.setAttribute('draggable', 'false'));
 
+  /* ---------- 商品頁：尺寸詳情彈跳視窗（按 ✕、Esc 或點視窗外關閉） ---------- */
+  const sizePop = $('.size-pop');
+  if (sizePop) {
+    $('.at-size-more').addEventListener('click', () => { sizePop.showModal(); $('.size-pop-body', sizePop).scrollTop = 0; });
+    $('.size-pop-close', sizePop).addEventListener('click', () => sizePop.close());
+    sizePop.addEventListener('click', (e) => { if (e.target === sizePop) sizePop.close(); });
+  }
+
   /* ---------- Tab Bar：點目前所在的分頁 → 捲回頂端（iOS 慣例） ---------- */
   $$('.tab-bar a[aria-current="page"]').forEach((a) => a.addEventListener('click', (e) => {
     e.preventDefault();
