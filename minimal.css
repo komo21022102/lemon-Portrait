@@ -745,3 +745,5 @@ a.fan-scene { text-decoration: none; }
   .tee-bubble::after { left: 22px; }
   .tee-bubble b { font-size: 13.5px; }
 }
+/* 大學T尺寸表：下方留空，文字不被箭頭與頁碼蓋住 */
+.at-main img[src*="brave-sweat-size"] { box-sizing: border-box; padding-bottom: 14%; }
