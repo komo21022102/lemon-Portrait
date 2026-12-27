@@ -747,3 +747,6 @@ a.fan-scene { text-decoration: none; }
 }
 /* 大學T尺寸表：下方留空，文字不被箭頭與頁碼蓋住 */
 .at-main img[src*="brave-sweat-size"] { box-sizing: border-box; padding-bottom: 14%; }
+/* BRAVE 各色正反面圖：完整顯示 */
+.at-main img[src*="brave-layout"] { object-fit: contain; background: #fff; outline: 1px solid var(--line); outline-offset: -1px; }
+.at-thumb img[src*="brave-layout"] { background: #fff; outline: 1px solid var(--line); outline-offset: -1px; }
