@@ -68,7 +68,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css?v=202" />
   <link rel="stylesheet" href="hig-refresh.css?v=27" />
-  <link rel="stylesheet" href="minimal.css?v=79" />
+  <link rel="stylesheet" href="minimal.css?v=80" />
   <style>
     .at-real-gallery { max-width: 1080px; margin: clamp(40px, 6vw, 64px) auto 0; }
     .at-real-gallery h2 { margin: 0 0 14px; text-align: center; color: var(--muted, #777); font-size: 13px; font-weight: 400; letter-spacing: .16em; }
@@ -151,6 +151,14 @@
     <section class="at-page">
       <div class="container">
         <nav class="crumbs" aria-label="麵包屑"><a href="index.html">首頁</a><span aria-hidden="true">›</span><span>藝術 T 恤</span></nav>
+        <!-- 廣告橫幅：每 1.6 秒換一張（秒數改 data-interval，單位毫秒） -->
+        <div class="art-banner" role="group" aria-label="藝術奇幻 T 廣告橫幅" data-interval="1600">
+          <div class="art-banner-view">
+            <img class="is-active" fetchpriority="high" src="assets/art/art-banner-1.webp" srcset="assets/art/art-banner-1-m.webp 1100w, assets/art/art-banner-1.webp 1944w" sizes="(max-width: 1200px) 100vw, 1180px" alt="Wear Your Wonder：HOPE、DREAM、BRAVE 三款奇幻藝術 T 恤飄在海面與紫色花田上" width="1944" height="809" draggable="false" />
+            <img src="assets/art/art-banner-2.webp" srcset="assets/art/art-banner-2-m.webp 1100w, assets/art/art-banner-2.webp 1944w" sizes="(max-width: 1200px) 100vw, 1180px" alt="Wear Your Wonder：三款奇幻藝術 T 恤排在星空下的三座拱門前" width="1944" height="809" draggable="false" />
+            <img src="assets/art/art-banner-3.webp" srcset="assets/art/art-banner-3-m.webp 1100w, assets/art/art-banner-3.webp 1944w" sizes="(max-width: 1200px) 100vw, 1180px" alt="Wear Your Wonder：三款奇幻藝術 T 恤從彩虹、深海與夜空的拱窗裡飄出來" width="1944" height="809" draggable="false" />
+          </div>
+        </div>
         <header class="mn-head" style="margin-top:40px">
           <p class="mn-en">T-Shirt</p>
           <h1 class="mn-title">藝術奇幻T</h1>
@@ -275,7 +283,7 @@
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 14l6-6 6 6"/></svg>
   </button>
 
-  <script src="main.js?v=115" defer></script>
+  <script src="main.js?v=116" defer></script>
   <script>
     (() => {
       const grid = document.querySelector('.at-real-grid');

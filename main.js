@@ -845,6 +845,46 @@
     sizePop.addEventListener('click', (e) => { if (e.target === sizePop) sizePop.close(); });
   }
 
+  /* ---------- 藝術 T 頁：廣告橫幅輪播（淡入淡出；滑鼠停留、鍵盤聚焦或切到別的分頁時暫停） ---------- */
+  $$('.art-banner').forEach((box) => {
+    const view = $('.art-banner-view', box);
+    const slides = $$('img', view);
+    const dots = document.createElement('div');
+    dots.className = 'gp-dots';
+    let cur = 0, timer = null, held = false, x0 = null;
+    const show = (i) => {
+      cur = (i + slides.length) % slides.length;
+      slides.forEach((s, k) => { s.classList.toggle('is-active', k === cur); s.setAttribute('aria-hidden', String(k !== cur)); });
+      $$('button', dots).forEach((b, k) => { b.classList.toggle('is-active', k === cur); b.setAttribute('aria-current', String(k === cur)); });
+    };
+    const stop = () => { clearInterval(timer); timer = null; };
+    const start = () => {
+      stop();
+      if (reduceMotion || held || document.hidden) return;
+      // 下一張還沒載好就先等，不會閃出空白
+      timer = setInterval(() => { const n = slides[(cur + 1) % slides.length]; if (n.complete && n.naturalWidth) show(cur + 1); }, Number(box.dataset.interval) || 1600);
+    };
+    slides.forEach((_, i) => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.setAttribute('aria-label', '第 ' + (i + 1) + ' 張橫幅');
+      b.addEventListener('click', () => { show(i); start(); });
+      dots.appendChild(b);
+    });
+    box.appendChild(dots);
+    const hold = (on) => { held = on; start(); };
+    box.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') hold(true); });
+    box.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') hold(false); });
+    box.addEventListener('focusin', (e) => { if (e.target.matches(':focus-visible')) hold(true); });
+    box.addEventListener('focusout', () => hold(false));
+    view.addEventListener('touchstart', (e) => { x0 = e.touches[0].clientX; stop(); }, { passive: true });
+    view.addEventListener('touchend', (e) => { const d = e.changedTouches[0].clientX - x0; if (Math.abs(d) > 40) show(cur + (d < 0 ? 1 : -1)); start(); }, { passive: true });
+    view.addEventListener('touchcancel', start, { passive: true });
+    document.addEventListener('visibilitychange', start);
+    show(0);
+    start();
+  });
+
   /* ---------- Tab Bar：點目前所在的分頁 → 捲回頂端（iOS 慣例） ---------- */
   $$('.tab-bar a[aria-current="page"]').forEach((a) => a.addEventListener('click', (e) => {
     e.preventDefault();
