@@ -12,6 +12,25 @@
     social: 'https://www.instagram.com/lemonhomeme/',
   };
   const setExternal = (sel, url) => $$(sel).forEach((a) => { a.href = url; a.target = '_blank'; a.rel = 'noopener'; });
+  // 固定在畫面右下的 LINE 詢價按鈕；畫面上已有 LINE 大按鈕時自動收起
+  const lineFab = document.createElement('a');
+  lineFab.className = 'line-fab';
+  lineFab.dataset.line = '';
+  lineFab.href = LINKS.line;
+  const lineIcon = document.querySelector('.footer-ico[data-line] svg');
+  if (lineIcon) lineFab.append(lineIcon.cloneNode(true));
+  lineFab.append('LINE 詢價');
+  const lineBtns = document.querySelectorAll('main .btn[data-line]');
+  document.body.append(lineFab);
+  if ('IntersectionObserver' in window) {
+    lineFab.classList.toggle('is-hidden', lineBtns.length > 0);   // 先收起，避免載入時閃一下
+    const seen = new Set();
+    const io = new IntersectionObserver((es) => {
+      es.forEach((e) => (e.isIntersecting ? seen.add(e.target) : seen.delete(e.target)));
+      lineFab.classList.toggle('is-hidden', seen.size > 0);
+    });
+    lineBtns.forEach((b) => io.observe(b));
+  }
   setExternal('[data-line]', LINKS.line);
   setExternal('[data-social]', LINKS.social);
 
@@ -583,7 +602,7 @@
     const QUOTE_NOTES = [
       ['', '基本授權為個人與家庭紀念使用。若要用於商品販售、廣告等商業用途，請先告知用途，授權範圍與費用另議噢'],
       ['提供檔案', '彩色高解析 JPG、透明高解析背景 PNG，符合印製需求。'],
-      ['修改次數', '含初稿2回合小修、印製前2回合視覺微調，超過另計 $300／次；插畫 1.5 週內，加值客製商品 2 週內'],
+      ['修改次數', '含初稿2回合小修、印製前2回合視覺微調，超過另計 $300／次；插畫 1.5 週內，加值客製商品 2 週內完成'],
       ['原始檔及使用授權', '可編輯 AI／PSD 原始檔加購 $500；商業用途與授權另議。'],
       ['費用付款', '設計啟動前先付款項，即可進行！'],
     ];

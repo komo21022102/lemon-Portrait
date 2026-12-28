@@ -795,3 +795,32 @@ html:has(.size-pop[open]) { overflow: hidden; }
 .art-banner .gp-dots { margin-top: 12px; }
 @media (max-width: 640px) { .art-banner-view { margin-inline: calc(50% - 50vw); } }
 @media (prefers-reduced-motion: reduce) { .art-banner-view img { transition: none; } }
+
+/* ---------- 首頁主視覺：LINE 詢價、起價、插畫做成 T 恤的小圖 ---------- */
+.hero-ask { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 24px; margin-top: 24px; }
+.hero-ask .hero-more { margin-top: 0; }
+.hero-line { min-height: 50px; padding-inline: 28px; white-space: nowrap; }
+.hero-from { margin-top: 12px; font-size: 14px; letter-spacing: .06em; color: #555; }
+.hero-from b { font-size: 17px; color: #222; }
+.hero-made { position: absolute; right: 1%; bottom: 0; z-index: 3; width: clamp(92px, 10vw, 140px); background: #fff; padding: 6px 6px 8px; box-shadow: 0 10px 26px -12px rgba(28, 34, 46, .45); text-align: center; font-size: 12px; letter-spacing: .06em; color: #333; }
+.hero-made img { display: block; width: 100%; height: auto; margin-bottom: 6px; }
+@media (max-width: 960px) {
+  .hero-ask { justify-content: center; margin-top: 14px; gap: 4px 20px; }
+  .hero-from { margin-top: 6px; }
+  .hero-made { right: -2%; bottom: 4%; font-size: 11px; }
+}
+
+/* ---------- 固定的 LINE 詢價按鈕（main.js 產生，全站） ---------- */
+.line-fab { position: fixed; right: 24px; bottom: 24px; z-index: 90; display: inline-flex; align-items: center; gap: 8px; height: 48px; padding: 0 18px 0 14px; background: var(--logo-green); color: #222; font-size: 15px; font-weight: 500; letter-spacing: .06em; box-shadow: 0 8px 22px -10px rgba(28, 34, 46, .5); transition: opacity .25s, transform .25s, visibility .25s; }
+.line-fab svg { width: 24px; height: 24px; }
+.line-fab.is-hidden { opacity: 0; visibility: hidden; transform: translateY(10px); }
+.line-fab:focus-visible { outline: 2px solid #222; outline-offset: 3px; }
+@media (hover: hover) { .line-fab:hover { background: #333; color: #fff; } }
+.to-top { bottom: 84px; }
+@media (max-width: 960px) {
+  .line-fab { right: calc(16px + var(--safe-r)); bottom: calc(var(--tabbar-h) + 12px + var(--safe-b)); }
+  .to-top { bottom: calc(var(--tabbar-h) + 72px + var(--safe-b)); }
+}
+body.menu-open .line-fab, body:has(.lightbox:not([hidden])) .line-fab { display: none; }
+@media (prefers-reduced-motion: reduce) { .line-fab { transition: none; } }
+@media print { .line-fab { display: none; } }

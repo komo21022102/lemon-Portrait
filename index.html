@@ -148,7 +148,7 @@
      "name": "大概多久可以收到作品與周邊？",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "實際時程依當時排單與人數而定！確認委託後，會一併告知預計交稿日，大約插畫 1.5 週內，加值客製商品 2 週內。 加購周邊者，於插畫定稿後再安排印製與出貨：零錢包、帆布包、相框約 7 個工作天，T 恤約 10～13 個工作天（不含例假日）。 P.S 美好送達需要一點點時間，不好意思！"
+      "text": "實際時程依當時排單與人數而定！確認委託後，會一併告知預計交稿日，插畫 1.5 週內，加值客製商品（零錢包、帆布包、相框、T 恤）2 週內完成（不含例假日）。 P.S 美好送達需要一點點時間，不好意思！"
      }
     },
     {
@@ -211,7 +211,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css?v=202" />
   <link rel="stylesheet" href="hig-refresh.css?v=27" />
-  <link rel="stylesheet" href="minimal.css?v=81" />
+  <link rel="stylesheet" href="minimal.css?v=82" />
 </head>
 <body>
   <a class="skip-link" href="#main">跳到主要內容</a>
@@ -280,35 +280,40 @@
             <img src="assets/hero/title.webp" alt="每個值得紀念的 Moment！" width="595" height="233" />
           </h1>
           <p class="hero-sub">把最重要的那個時光與小日子，<span class="nowrap">畫成屬於你們的 Q 版紀念</span></p>
-          <a class="hero-more" href="#works">逛逛作品！ <i class="arrow" aria-hidden="true"></i></a>
+          <div class="hero-ask">
+            <a class="btn hero-line" href="https://line.me/ti/p/~komo2102" target="_blank" rel="noopener" data-line>LINE 免費詢價</a>
+            <a class="hero-more" href="#works">逛逛作品！ <i class="arrow" aria-hidden="true"></i></a>
+          </div>
+          <p class="hero-from">Q 版似顏繪單人 <b>$600</b> 起</p>
         </div>
 
         <div class="hero-stage" data-parallax>
           <div class="hero-slides">
-            <!-- Slide 1 : 藝術 T 恤《希望 HOPE》 -->
-            <figure class="hero-slide is-active" aria-label="藝術 T 恤《希望 HOPE》">
+            <!-- Slide 1 : Sweet Family 插畫，與同一張插畫做成的 T 恤 -->
+            <figure class="hero-slide is-active" aria-label="Sweet Family 全家福插畫，與印成的紀念 T 恤">
               <img class="star-bg" src="assets/hero/star-bg.webp" alt="" aria-hidden="true" width="1161" height="1038" />
-              <img class="hs slide-art art-tee" src="assets/hero/hope-tee.webp" alt="《希望 HOPE》靛藍 T 恤背面：拱門裡是綠髮女孩與白天鵝" width="1000" height="1090" data-depth="1.2" />
+              <img class="hs sweet" src="assets/hero/sweet-family.webp" alt="Sweet Family 大家族 Q 版全家福插畫" data-depth="1.2" fetchpriority="high" />
+              <span class="hero-made"><img src="assets/family/tee-beige-back.webp" alt="同一張全家福插畫印在米色 T 恤背面" /><span>印成紀念 T 恤</span></span>
             </figure>
             <!-- Slide 2 : Cute Family -->
             <figure class="hero-slide" aria-label="Cute Family 插畫">
               <img class="star-bg" src="assets/hero/star-bg.webp" alt="" aria-hidden="true" width="1161" height="1038" />
               <img class="hs cover" src="assets/hero/cute-family-cover.webp?v=2" alt="Cute Family 全家福插畫" width="1164" height="1040" data-depth="1.2" loading="lazy" />
             </figure>
-            <!-- Slide 3 : Sweet Family -->
-            <figure class="hero-slide" aria-label="Sweet Family 插畫">
+            <!-- Slide 3 : Happy Family -->
+            <figure class="hero-slide" aria-label="Happy Family 插畫">
               <img class="star-bg" src="assets/hero/star-bg.webp" alt="" aria-hidden="true" width="1161" height="1038" />
-              <img class="hs sweet" src="assets/hero/sweet-family.webp" alt="Sweet Family 全家福插畫" data-depth="1.2" />
+              <img class="hs slide-art art-happy" src="assets/hero/happy-family.webp" alt="Happy Family 全家福插畫" width="1000" height="632" data-depth="1.2" loading="lazy" />
             </figure>
             <!-- Slide 4 : Happy Mother's Day -->
             <figure class="hero-slide" aria-label="Happy Mother's Day 插畫">
               <img class="star-bg" src="assets/hero/star-bg.webp" alt="" aria-hidden="true" width="1161" height="1038" />
               <img class="hs slide-art art-mom" src="assets/hero/mothers-day.webp" alt="Happy Mother's Day 家人與貓咪插畫" width="546" height="462" data-depth="1.2" loading="lazy" />
             </figure>
-            <!-- Slide 5 : Happy Family -->
-            <figure class="hero-slide" aria-label="Happy Family 插畫">
+            <!-- Slide 5 : 藝術 T 恤《希望 HOPE》 -->
+            <figure class="hero-slide" aria-label="藝術 T 恤《希望 HOPE》">
               <img class="star-bg" src="assets/hero/star-bg.webp" alt="" aria-hidden="true" width="1161" height="1038" />
-              <img class="hs slide-art art-happy" src="assets/hero/happy-family.webp" alt="Happy Family 全家福插畫" width="1000" height="632" data-depth="1.2" loading="lazy" />
+              <img class="hs slide-art art-tee" src="assets/hero/hope-tee.webp" alt="《希望 HOPE》靛藍 T 恤背面：拱門裡是綠髮女孩與白天鵝" width="1000" height="1090" data-depth="1.2" loading="lazy" />
             </figure>
           </div>
         </div>
@@ -320,19 +325,6 @@
           <button role="tab" aria-selected="false" aria-label="第 4 張"></button>
           <button role="tab" aria-selected="false" aria-label="第 5 張"></button>
         </div>
-      </div>
-    </section>
-
-    <!-- ============ 藝術奇幻 T 系列：三款並排（新增款式時複製一個 <li>） ============ -->
-    <section class="tee-strip" id="art-tee" aria-labelledby="art-tee-title">
-      <div class="container">
-        <header class="mn-head"><div class="tee-head"><h2 class="mn-title" id="art-tee-title">藝術奇幻 T 系列</h2><p class="tee-bubble">限時開賣價｜<b>＄790</b>含運</p></div></header>
-        <ul class="tee-row">
-          <li><a href="art-swan.html"><img src="assets/art/hope-card.webp" alt="《希望 HOPE》T 恤背面" width="1200" height="1146" /><span><span class="nowrap">希望</span> <span class="nowrap">HOPE</span></span></a></li>
-          <li><a href="art-dream.html"><img src="assets/art/dream-card.webp" alt="《夢想 DREAM》T 恤背面" width="1200" height="1108" /><span><span class="nowrap">夢想</span> <span class="nowrap">DREAM</span></span></a></li>
-          <li><a href="art-brave.html"><img src="assets/art/brave-tee.webp" alt="《勇氣 BRAVE》T 恤背面" width="1200" height="1175" /><span><span class="nowrap">勇氣</span> <span class="nowrap">BRAVE</span></span></a></li>
-        </ul>
-        <p class="tee-more"><a class="btn btn-navy" href="art.html">看全部藝術 T 恤 <i class="arrow"></i></a></p>
       </div>
     </section>
 
@@ -392,6 +384,19 @@
             <li><a href="goods.html#real"><img src="assets/real/grey-girl-close-s.webp?v=3" alt="麻灰長袖胸前的小女孩Q版頭像" loading="lazy" draggable="false" /></a></li>
           </ul>
         </div>
+      </div>
+    </section>
+
+    <!-- ============ 藝術奇幻 T 系列：三款並排（新增款式時複製一個 <li>） ============ -->
+    <section class="tee-strip" id="art-tee" aria-labelledby="art-tee-title">
+      <div class="container">
+        <header class="mn-head"><div class="tee-head"><h2 class="mn-title" id="art-tee-title">藝術奇幻 T 系列</h2><p class="tee-bubble">限時開賣價｜<b>＄790</b>含運</p></div></header>
+        <ul class="tee-row">
+          <li><a href="art-swan.html"><img src="assets/art/hope-card.webp" alt="《希望 HOPE》T 恤背面" width="1200" height="1146" /><span><span class="nowrap">希望</span> <span class="nowrap">HOPE</span></span></a></li>
+          <li><a href="art-dream.html"><img src="assets/art/dream-card.webp" alt="《夢想 DREAM》T 恤背面" width="1200" height="1108" /><span><span class="nowrap">夢想</span> <span class="nowrap">DREAM</span></span></a></li>
+          <li><a href="art-brave.html"><img src="assets/art/brave-tee.webp" alt="《勇氣 BRAVE》T 恤背面" width="1200" height="1175" /><span><span class="nowrap">勇氣</span> <span class="nowrap">BRAVE</span></span></a></li>
+        </ul>
+        <p class="tee-more"><a class="btn btn-navy" href="art.html">看全部藝術 T 恤 <i class="arrow"></i></a></p>
       </div>
     </section>
 
@@ -493,7 +498,7 @@
                 <h4>🔸繪製注意事項：</h4>
                 <ul>
                   <li>1、價錢以人頭計價，一個人$600（加一人或寵物加收400）。</li>
-                  <li>2、插畫 1.5 週內，加值客製商品 2 週內（不含假日），不接2天內急件。</li>
+                  <li>2、插畫 1.5 週內，加值客製商品 2 週內完成（不含假日），不接2天內急件。</li>
                   <li>3、加20字內不收費，請在繪製完成前告知！</li>
                   <li>4、中文字體統一為手寫字體、英文字體可以選擇黑體或是手寫體。</li>
                 </ul>
@@ -532,7 +537,7 @@
               <li><div><b>排版印刷示意模擬圖</b></div><span class="pr-amt">免費</span></li>
               <li><div><b>店到店運送</b><small>限本島一般超商店到店，5 件以上免運費！</small></div><span class="pr-amt">+$60 <small>/筆</small></span></li>
             </ul>
-            <p class="pr-note">此區為「完成插畫後」的零錢包加購費用，不含插畫設計費；台灣印製，一般 7 個工作天出貨（不含假日）。可以和帆布包、相框混搭，合計 <b>5 件以上免運費</b>（T 恤一律免運）。<a class="pr-link" href="goods.html#purse">看零錢包細節 →</a></p>
+            <p class="pr-note">此區為「完成插畫後」的零錢包加購費用，不含插畫設計費；台灣印製，2 週內完成（不含假日）。可以和帆布包、相框混搭，合計 <b>5 件以上免運費</b>（T 恤一律免運）。<a class="pr-link" href="goods.html#purse">看零錢包細節 →</a></p>
             </div>
             <div class="pb-panel" id="pb-tote" role="tabpanel" aria-labelledby="pb-tab-tote" hidden>
             <ul class="pr">
@@ -540,7 +545,7 @@
               <li><div><b>排版印刷示意模擬圖</b></div><span class="pr-amt">免費</span></li>
               <li><div><b>店到店運送</b><small>限本島一般超商店到店，5 件以上免運費！</small></div><span class="pr-amt">+$60 <small>/筆</small></span></li>
             </ul>
-            <p class="pr-note">此區為「完成插畫後」的帆布包加購費用，不含插畫設計費；台灣印製，一般 7 個工作天出貨（不含假日）。可以和零錢包、相框混搭，合計 <b>5 件以上免運費</b>（T 恤一律免運）。<a class="pr-link" href="goods.html#tote">看帆布包細節 →</a></p>
+            <p class="pr-note">此區為「完成插畫後」的帆布包加購費用，不含插畫設計費；台灣印製，2 週內完成（不含假日）。可以和零錢包、相框混搭，合計 <b>5 件以上免運費</b>（T 恤一律免運）。<a class="pr-link" href="goods.html#tote">看帆布包細節 →</a></p>
             </div>
             <div class="pb-panel" id="pb-frame" role="tabpanel" aria-labelledby="pb-tab-frame" hidden>
             <ul class="pr">
@@ -548,7 +553,7 @@
               <li><div><b>排版印刷示意模擬圖</b></div><span class="pr-amt">免費</span></li>
               <li><div><b>店到店運送</b><small>限本島一般超商店到店，5 件以上免運費！</small></div><span class="pr-amt">+$60 <small>/筆</small></span></li>
             </ul>
-            <p class="pr-note">此區為「完成插畫後」的相框加購費用（含印刷），不含插畫設計費；台灣印製，一般 7 個工作天出貨（不含假日）。可以和零錢包、帆布包混搭，合計 <b>5 件以上免運費</b>（T 恤一律免運）。<a class="pr-link" href="goods.html#frame">看相框細節 →</a></p>
+            <p class="pr-note">此區為「完成插畫後」的相框加購費用（含印刷），不含插畫設計費；台灣印製，2 週內完成（不含假日）。可以和零錢包、帆布包混搭，合計 <b>5 件以上免運費</b>（T 恤一律免運）。<a class="pr-link" href="goods.html#frame">看相框細節 →</a></p>
             </div>
             <div class="pb-panel" id="pb-tee" role="tabpanel" aria-labelledby="pb-tab-tee" hidden>
             <p class="pr-intro">成人／兒童，含素面衣服＋單面 A5 大小印刷彩色圖。</p>
@@ -558,7 +563,7 @@
               <li><div><b>升級雙面印製</b><small>＋價購 - A5尺寸印刷彩色圖</small></div><span class="pr-amt">+$60 <small>/件</small></span></li>
               <li><div><b>排版印刷示意模擬圖</b></div><span class="pr-amt">免費</span></li>
               <li><div><b>店到店運送</b><small>限本島一般7-11店到店運送</small></div><span class="pr-amt">免運</span></li>
-              <li><div><b>衣服印刷急件費</b><small>衣服送印後10～13個工作天，加急件減3個工作天</small></div><span class="pr-amt">+20%</span></li>
+              <li><div><b>衣服印刷急件費</b><small>一般 2 週內完成，加急件減 3 個工作天</small></div><span class="pr-amt">+20%</span></li>
             </ul>
             <p class="pr-note">此區為「完成插畫後」的 T 恤加購費用，不含插畫設計費；顏色、尺寸與材質依實際型號確認。<b>本島一般 7-11 店到店免運費</b>；若多件需分箱、超材積或特殊寄送，須另行確認運費。<b>2 件以上有套組價，一起穿更划算！</b><a class="pr-link" href="goods.html#packages">看 T 恤套組價 →</a></p>
             </div>
@@ -609,7 +614,7 @@
 
         <div class="info-cards">
           <article class="info reveal" style="--d:0"><h3>提供檔案</h3><p>購買方案皆提供彩色高解析 JPG、透明背景 PNG、合併 PDF 高解析檔，符合印製需求！</p></article>
-          <article class="info reveal" style="--d:1"><h3>修改次數</h3><p>含草圖 2 次修改、上色後 2 次修改，超過另計；插畫 1.5 週內，加值客製商品 2 週內，完成符合訂單需求的印製版本。</p></article>
+          <article class="info reveal" style="--d:1"><h3>修改次數</h3><p>含草圖 2 次修改、上色後 2 次修改，超過另計；插畫 1.5 週內，加值客製商品 2 週內完成。</p></article>
           <article class="info reveal" style="--d:2"><h3>原始檔及使用授權</h3><p>可編輯 AI／PSD 原始檔加購 $500；商業用途與授權另議。</p></article>
         </div>
       </div>
@@ -794,7 +799,7 @@
           </details>
           <details class="qa reveal" data-cat="ship">
             <summary><span class="q-no">Q5</span><span class="q-text">大概多久可以收到作品與周邊？</span><i class="q-icon" aria-hidden="true"></i></summary>
-            <div class="qa-body"><p>實際時程依當時排單與人數而定！確認委託後，會一併告知預計交稿日，大約插畫 1.5 週內，加值客製商品 2 週內。<span class="qa-gap"></span>加購周邊者，於插畫定稿後再安排印製與出貨：零錢包、帆布包、相框約 7 個工作天，T 恤約 10～13 個工作天（不含例假日）。<span class="qa-gap"></span>P.S 美好送達需要一點點時間，不好意思！</p></div>
+            <div class="qa-body"><p>實際時程依當時排單與人數而定！確認委託後，會一併告知預計交稿日，插畫 1.5 週內，加值客製商品（零錢包、帆布包、相框、T 恤）2 週內完成（不含例假日）。<span class="qa-gap"></span>P.S 美好送達需要一點點時間，不好意思！</p></div>
           </details>
           <details class="qa reveal" data-cat="ship">
             <summary><span class="q-no">Q6</span><span class="q-text">包裝與店到店運費怎麼計算？</span><i class="q-icon" aria-hidden="true"></i></summary>
@@ -870,6 +875,6 @@
     <p class="lb-count"></p>
   </div>
 
-  <script src="main.js?v=116" defer></script>
+  <script src="main.js?v=117" defer></script>
 </body>
 </html>
