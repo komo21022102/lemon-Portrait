@@ -19,7 +19,9 @@
   lineFab.href = LINKS.line;
   const lineIcon = document.querySelector('.footer-ico[data-line] svg');
   if (lineIcon) lineFab.append(lineIcon.cloneNode(true));
-  lineFab.append('LINE 詢價');
+  else lineFab.append('LINE');
+  lineFab.setAttribute('aria-label', 'LINE 詢價');
+  lineFab.title = 'LINE 詢價';
   const lineBtns = document.querySelectorAll('main .btn[data-line]');
   document.body.append(lineFab);
   if ('IntersectionObserver' in window) {

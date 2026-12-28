@@ -808,15 +808,15 @@ html:has(.size-pop[open]) { overflow: hidden; }
 }
 
 /* ---------- 固定的 LINE 詢價按鈕（main.js 產生，全站） ---------- */
-.line-fab { position: fixed; right: 24px; bottom: 24px; z-index: 90; display: inline-flex; align-items: center; gap: 8px; height: 48px; padding: 0 18px 0 14px; background: var(--logo-green); color: #222; font-size: 15px; font-weight: 500; letter-spacing: .06em; box-shadow: 0 8px 22px -10px rgba(28, 34, 46, .5); transition: opacity .25s, transform .25s, visibility .25s; }
-.line-fab svg { width: 24px; height: 24px; }
+.line-fab { position: fixed; right: 24px; bottom: 24px; z-index: 90; display: flex; align-items: center; justify-content: center; width: 48px; height: 48px; border-radius: 0; background: var(--logo-green); color: #222; box-shadow: 0 8px 22px -10px rgba(28, 34, 46, .5); transition: opacity .25s, transform .25s, visibility .25s; }
+.line-fab svg { width: 28px; height: 28px; }
 .line-fab.is-hidden { opacity: 0; visibility: hidden; transform: translateY(10px); }
 .line-fab:focus-visible { outline: 2px solid #222; outline-offset: 3px; }
 @media (hover: hover) { .line-fab:hover { background: #333; color: #fff; } }
 .to-top { bottom: 84px; }
 @media (max-width: 960px) {
-  .line-fab { right: calc(16px + var(--safe-r)); bottom: calc(var(--tabbar-h) + 12px + var(--safe-b)); }
-  .to-top { bottom: calc(var(--tabbar-h) + 72px + var(--safe-b)); }
+  .line-fab { width: 44px; height: 44px; right: calc(16px + var(--safe-r)); bottom: calc(var(--tabbar-h) + 12px + var(--safe-b)); }
+  .to-top { bottom: calc(var(--tabbar-h) + 68px + var(--safe-b)); }
 }
 body.menu-open .line-fab, body:has(.lightbox:not([hidden])) .line-fab { display: none; }
 @media (prefers-reduced-motion: reduce) { .line-fab { transition: none; } }
