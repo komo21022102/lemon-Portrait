@@ -78,14 +78,9 @@
     .at-real-thumb:hover img { opacity: .85; }
     .at-real-thumb:focus-visible { outline: 2px solid #2d4970; outline-offset: 3px; }
     .at-real-gallery + .at-sec { margin-top: clamp(32px, 5vw, 52px); }
-    .at-real-controls { display: flex; align-items: center; justify-content: center; gap: 12px; margin-top: 8px; }
-    .at-real-controls button { display: grid; place-items: center; border: 1px solid var(--line, #ddd); border-radius: 50%; width: 28px; height: 28px; background: #fff; color: #555; font-size: 21px; line-height: 1; cursor: pointer; }
-    .at-real-controls button:disabled { opacity: .35; cursor: default; }
-    .at-real-hint { display: block; margin: 0; text-align: center; font-size: 11px; letter-spacing: .08em; color: var(--muted, #777); }
     @media (max-width: 760px) {
       .at-real-grid { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: calc((100% - 24px) / 3.12); gap: 9px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: thin; padding-bottom: 8px; }
       .at-real-thumb { scroll-snap-align: start; }
-      .at-real-hint { display: block; }
     }
     @media (max-width: 480px) { .at-real-gallery { margin-top: 34px; } .at-real-gallery h2 { margin-bottom: 12px; font-size: 12px; } }
     @media (prefers-reduced-motion: reduce) { .at-real-thumb img { transition: none; } }
@@ -219,11 +214,6 @@
               <img src="assets/art/real-seam-01.webp" alt="厚磅棉T布料與下襬車縫細節" width="1142" height="1200" loading="lazy" />
             </a>
           </div>
-          <div class="at-real-controls">
-            <button class="at-real-prev" type="button" aria-label="上一組實品照片">‹</button>
-            <p class="at-real-hint">左右滑動查看更多 · 點擊照片放大</p>
-            <button class="at-real-next" type="button" aria-label="下一組實品照片">›</button>
-          </div>
         </section>
 
         <section class="at-sec" aria-labelledby="at-news-title">
@@ -284,19 +274,6 @@
   </button>
 
   <script src="main.js?v=116" defer></script>
-  <script>
-    (() => {
-      const grid = document.querySelector('.at-real-grid');
-      const prev = document.querySelector('.at-real-prev');
-      const next = document.querySelector('.at-real-next');
-      if (grid && prev && next) {
-        const sync = () => { prev.disabled = grid.scrollLeft <= 1; next.disabled = grid.scrollLeft + grid.clientWidth >= grid.scrollWidth - 1; };
-        const move = direction => grid.scrollBy({left: direction * grid.clientWidth, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'});
-        prev.addEventListener('click', () => move(-1)); next.addEventListener('click', () => move(1));
-        grid.addEventListener('scroll', sync, {passive:true}); window.addEventListener('resize', sync); sync();
-      }
-    })();
-  </script>
 </body>
 </html>
 
