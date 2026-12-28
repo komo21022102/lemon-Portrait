@@ -69,22 +69,6 @@
   <link rel="stylesheet" href="styles.css?v=202" />
   <link rel="stylesheet" href="hig-refresh.css?v=27" />
   <link rel="stylesheet" href="minimal.css?v=81" />
-  <style>
-    .at-real-gallery { max-width: 1080px; margin: clamp(40px, 6vw, 64px) auto 0; }
-    .at-real-gallery h2 { margin: 0 0 14px; text-align: center; color: var(--muted, #777); font-size: 13px; font-weight: 400; letter-spacing: .16em; }
-    .at-real-grid { display: grid; grid-auto-flow: column; grid-auto-columns: calc((100% - 86px) / 6.12); gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: thin; padding-bottom: 8px; }
-    .at-real-thumb { display: block; scroll-snap-align: start; aspect-ratio: 1; overflow: hidden; background: #f5f5f4; cursor: zoom-in; }
-    .at-real-thumb img { display: block; width: 100%; height: 100%; object-fit: cover; transition: opacity .25s ease; }
-    .at-real-thumb:hover img { opacity: .85; }
-    .at-real-thumb:focus-visible { outline: 2px solid #2d4970; outline-offset: 3px; }
-    .at-real-gallery + .at-sec { margin-top: clamp(32px, 5vw, 52px); }
-    @media (max-width: 760px) {
-      .at-real-grid { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: calc((100% - 24px) / 3.12); gap: 9px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: thin; padding-bottom: 8px; }
-      .at-real-thumb { scroll-snap-align: start; }
-    }
-    @media (max-width: 480px) { .at-real-gallery { margin-top: 34px; } .at-real-gallery h2 { margin-bottom: 12px; font-size: 12px; } }
-    @media (prefers-reduced-motion: reduce) { .at-real-thumb img { transition: none; } }
-  </style>
 </head>
 <body class="page-goods page-art">
   <a class="skip-link" href="#main">跳到主要內容</a>
@@ -183,40 +167,6 @@
           </ul>
         </section>
 
-        <!-- 實品照片縮圖展示 -->
-        <section class="at-real-gallery" aria-labelledby="at-real-gallery-title">
-          <h2 id="at-real-gallery-title">實品照片</h2>
-          <div class="at-real-grid">
-            <a class="at-real-thumb" href="assets/art/real-hope-01.webp" aria-label="放大《希望 HOPE》實品照片">
-              <img src="assets/art/real-hope-01.webp" alt="希望 HOPE 淡粉色實品" width="1200" height="1200" loading="lazy" />
-            </a>
-            <a class="at-real-thumb" href="assets/art/real-hope-02.webp" aria-label="放大《希望 HOPE》印花細節">
-              <img src="assets/art/real-hope-02.webp" alt="希望 HOPE 印花與客製手寫字細節" width="1200" height="1200" loading="lazy" />
-            </a>
-            <a class="at-real-thumb" href="assets/art/real-dream-01.webp" aria-label="放大《夢想 DREAM》實品照片">
-              <img src="assets/art/real-dream-01.webp" alt="夢想 DREAM 灰色實品" width="1200" height="1200" loading="lazy" />
-            </a>
-            <a class="at-real-thumb" href="assets/art/real-collar-01.webp" aria-label="放大衣領及車縫細節">
-              <img src="assets/art/real-collar-01.webp" alt="厚磅棉T衣領及車縫細節" width="1200" height="1200" loading="lazy" />
-            </a>
-            <a class="at-real-thumb" href="assets/art/real-dream-02.webp" aria-label="放大《夢想 DREAM》印花細節">
-              <img src="assets/art/real-dream-02.webp" alt="夢想 DREAM 印花與品牌標誌細節" width="1200" height="1200" loading="lazy" />
-            </a>
-            <a class="at-real-thumb" href="assets/art/real-dream-03.webp" aria-label="放大《夢想 DREAM》深色實品">
-              <img src="assets/art/real-dream-03.webp" alt="夢想 DREAM 深色實品" width="1200" height="1200" loading="lazy" />
-            </a>
-            <a class="at-real-thumb" href="assets/art/real-hope-03.webp" aria-label="放大《希望 HOPE》深藍色印花細節">
-              <img src="assets/art/real-hope-03.webp" alt="希望 HOPE 深藍色衣身與印花細節" width="1142" height="1200" loading="lazy" />
-            </a>
-            <a class="at-real-thumb" href="assets/art/real-collar-02.webp" aria-label="放大深藍色衣領細節">
-              <img src="assets/art/real-collar-02.webp" alt="深藍色厚磅棉T衣領車縫細節" width="1142" height="1200" loading="lazy" />
-            </a>
-            <a class="at-real-thumb" href="assets/art/real-seam-01.webp" aria-label="放大衣服布料與下襬車縫">
-              <img src="assets/art/real-seam-01.webp" alt="厚磅棉T布料與下襬車縫細節" width="1142" height="1200" loading="lazy" />
-            </a>
-          </div>
-        </section>
-
         <section class="at-sec" aria-labelledby="at-news-title">
           <header class="mn-head"><p class="mn-en">NEWS</p><h2 class="mn-title" id="at-news-title">最新消息</h2></header>
           <!-- 新消息加在最上面 -->
@@ -230,14 +180,6 @@
       </div>
     </section>
   </main>
-
-  <div class="lightbox lightbox-real" id="lightbox" hidden aria-modal="true" role="dialog" aria-label="實品照片大圖">
-    <button class="lb-close" aria-label="關閉">×</button>
-    <button class="lb-prev" aria-label="上一張">‹</button>
-    <figure><img alt="" /></figure>
-    <button class="lb-next" aria-label="下一張">›</button>
-    <p class="lb-count"></p>
-  </div>
 
   <!-- ============ Footer ============ -->
   <footer class="site-footer">
