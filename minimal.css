@@ -821,3 +821,5 @@ html:has(.size-pop[open]) { overflow: hidden; }
 body.menu-open .line-fab, body:has(.lightbox:not([hidden])) .line-fab { display: none; }
 @media (prefers-reduced-motion: reduce) { .line-fab { transition: none; } }
 @media print { .line-fab { display: none; } }
+/* 設計頁報價：改為討論報價的文字 */
+.ds-quote-total .ds-quote-ask { font-size: 18px; letter-spacing: .06em; }
