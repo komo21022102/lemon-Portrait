@@ -319,6 +319,7 @@
       pickColor(i);
       thumbs.forEach((b, k) => b.classList.toggle('is-active', k === i));
       $('.at-count', main).textContent = `${i + 1} / ${thumbs.length}`;
+      main.classList.toggle('is-poster', thumbs[i].dataset.full.includes('-poster.')); // 圖下方有中文名，張數移到右上角
       const li = thumbs[i].parentElement;
       strip.scrollTo({ left: li.offsetLeft - strip.offsetLeft - li.offsetWidth, behavior: 'smooth' });
     };
