@@ -775,8 +775,11 @@ html:has(.size-pop[open]) { overflow: hidden; }
 .at-size-more:hover { background: #000; }
 .at-size-more::after { content: ""; position: absolute; inset: -8px 0; }
 /* 注意事項下方：短袖、長袖尺寸表橫排；手機左右滑 */
-.at-size-row { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; max-width: 1080px; margin: clamp(32px, 4vw, 48px) auto 0; }
+.at-size-row { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 24px; max-width: 1080px; margin: clamp(32px, 4vw, 48px) auto 0; }
 .at-size-row img { display: block; width: 100%; height: auto; border: 1px solid var(--line); }
+/* 上排三張介紹圖，下排兩張尺寸表 */
+.at-size-row img { grid-column: span 3; }
+.at-size-row img[src*="notes-"] { grid-column: span 2; aspect-ratio: 1400 / 1371; object-fit: cover; }
 @media (max-width: 640px) {
   .at-size-row { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; margin-inline: calc(50% - 50vw); padding-inline: 16px; scroll-padding-inline: 16px; }
   .at-size-row::-webkit-scrollbar { display: none; }
