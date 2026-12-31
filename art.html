@@ -69,6 +69,15 @@
   <link rel="stylesheet" href="styles.css?v=202" />
   <link rel="stylesheet" href="hig-refresh.css?v=27" />
   <link rel="stylesheet" href="minimal.css?v=87" />
+  <style>
+.art-story-preview {color:var(--ink-2); max-width:760px; margin-inline:auto; text-align:center}
+.art-story-opening {margin:0; font-size:14px;line-height:2;letter-spacing:.025em;text-wrap:balance}
+.art-story-spells {margin:20px auto 0;font-size:14px;line-height:1.9;letter-spacing:.04em;color:#333}
+.art-card-mood {margin-top:12px;padding-top:11px;border-top:1px solid var(--line);text-align:left;}
+.art-card-mood strong {display:block;font-size:14px;font-weight:600;line-height:1.7;color:#333;margin-bottom:5px}
+.art-card-mood p {font-size:12.5px;line-height:1.85;letter-spacing:.02em;color:var(--muted);margin:0;overflow-wrap:anywhere}
+@media(max-width:640px){.art-card-mood strong{font-size:13px}.art-card-mood p{font-size:12px}.art-story-opening{font-size:14px}}
+  </style>
 </head>
 <body class="page-goods page-art">
   <a class="skip-link" href="#main">跳到主要內容</a>
@@ -143,7 +152,10 @@
             <img src="assets/art/art-banner-4.webp" srcset="assets/art/art-banner-4-m.webp 1100w, assets/art/art-banner-4.webp 1944w" sizes="(max-width: 1200px) 100vw, 1180px" alt="Wear Your Wonder：三款奇幻藝術 T 恤飄在彎月、流星與夜晚的雲海上" width="1944" height="809" draggable="false" />
           </div>
         </div>
-        <p class="mn-lead art-lead">希望穿上它的人，也能帶走一點想像、<span class="nowrap">一點溫柔，</span><span class="nowrap">以及一點屬於自己的美好。</span></p>
+        <div class="art-lead art-story-preview">
+          <p class="mn-lead art-story-opening">小時候，我們相信念出咒語就能變身✨<br />長大後，我們也需要一點魔法，陪自己面對生活😆</p>
+          <p class="art-story-spells">✧ HOPE 希望｜召喚微光<br />✧ DREAM 夢想｜解鎖想像<br />✧ BRAVE 勇氣｜啟動勇氣</p>
+        </div>
 
         <!-- 新增商品：複製一個 <li>…</li>，換圖片、名稱、價格與連結 -->
         <!-- ===== 系列 1 ===== -->
@@ -153,17 +165,17 @@
               <span class="at-card-img"><img src="assets/art/hope-cover.webp" alt="《希望 HOPE》靛藍 T 恤背面穿著照，背景是黃昏的海" width="1000" height="1000" /></span>
               <span class="at-card-name">藝術奇幻T-shirt｜✦《希望 HOPE》</span>
               <span class="at-card-price">NT$ 790/含運</span>
-            </a></li>
+            </a><div class="art-card-mood"><strong>送給需要一點光的你</strong><p>低潮過後、重新開始、努力生活卻偶爾感到迷惘的自己</p></div></li>
             <li><a class="at-card" href="art-dream.html">
               <span class="at-card-img"><img src="assets/art/dream-cover.webp" alt="《夢想 DREAM》黑色 T 恤背面穿著照，背景是傍晚的天空" width="1000" height="1000" /></span>
               <span class="at-card-name">藝術奇幻T-shirt｜✦《夢想 DREAM》</span>
               <span class="at-card-price">NT$ 790/含運</span>
-            </a></li>
+            </a><div class="art-card-mood"><strong>送給還願意做夢的你</strong><p>正在追求夢想、學習新事物、發展興趣，或想在忙碌日常中保留一點想像的自己</p></div></li>
             <li><a class="at-card" href="art-brave.html">
               <span class="at-card-img"><img src="assets/art/brave-cover.webp" alt="《勇氣 BRAVE》白色 T 恤背面穿著照，背景是薰衣草田" width="1000" height="1000" /></span>
               <span class="at-card-name">藝術奇幻T-shirt｜✦《勇氣 BRAVE》</span>
               <span class="at-card-price">NT$ 790/含運</span>
-            </a></li>
+            </a><div class="art-card-mood"><strong>送給正在踏出第一步的你</strong><p>即將畢業、換工作、展開新旅程，或正在嘗試突破自己的自己</p></div></li>
           </ul>
         </section>
 
