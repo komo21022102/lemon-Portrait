@@ -828,6 +828,6 @@ body.menu-open .line-fab, body:has(.lightbox:not([hidden])) .line-fab { display:
 .ds-quote-total .ds-quote-ask { font-size: 18px; letter-spacing: .06em; }
 /* 名稱插畫：張數移到右上角，不蓋住圖下方的中文名 */
 .at-main.is-poster .at-count { top: 14px; right: 14px; bottom: auto; left: auto; transform: none; }
-/* 注意事項下方：洗滌與保養須知 */
-.at-care { display: block; width: 100%; max-width: 760px; height: auto; margin: clamp(32px, 4vw, 48px) auto 0; border: 1px solid var(--line); }
-.at-care + .at-size-row { margin-top: 24px; }
+/* 長袖尺寸表後面：洗滌與保養須知（電腦版置中一列，手機版是最後一張） */
+.at-size-row img.at-care { grid-column: 1 / -1; justify-self: center; width: 100%; max-width: 760px; }
+@media (max-width: 640px) { .at-size-row { align-items: flex-start; } .at-size-row img.at-care { width: 86%; min-width: 0; aspect-ratio: 1400 / 1371; object-fit: contain; background: #fff; } }
