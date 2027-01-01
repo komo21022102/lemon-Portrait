@@ -252,12 +252,13 @@
     const thumbs = $$('.at-thumb[data-full]');
     const strip = $('.at-thumbs');
     const first = $('img', atTrack);
-    let cur = 0, video = null, videoAt = -1;
+    let cur = 0;
+    const videos = new Map(); // 第幾張 → 影片
     thumbs.slice(1).forEach((b, k) => {
       // 縮圖有 data-video：這一張放影片（靜音、滑到才載入播放）
       if (b.dataset.video) {
-        video = document.createElement('video');
-        videoAt = k + 1;
+        const video = document.createElement('video');
+        videos.set(k + 1, video);
         video.muted = true; video.loop = true; video.playsInline = true;
         video.setAttribute('playsinline', ''); video.setAttribute('muted', '');
         video.preload = 'none';
@@ -276,25 +277,29 @@
       atTrack.appendChild(im);
     });
     let inView = true;
-    const playVideo = () => { const p = video.play(); if (p) p.catch(() => {}); };
-    const syncVideo = () => {
-      if (!video) return;
-      main.classList.toggle('is-video', cur === videoAt);
-      if (cur === videoAt && inView && !reduceMotion) playVideo(); else video.pause();
-    };
-    if (video) {
+    const playVideo = (v) => { const p = v.play(); if (p) p.catch(() => {}); };
+    let syncVideo = () => {};
+    if (videos.size) {
       const badge = document.createElement('span');
       badge.className = 'at-play';
       badge.setAttribute('aria-hidden', 'true');
       const snd = document.createElement('button');
       snd.type = 'button';
       snd.className = 'at-sound';
-      const label = () => { snd.textContent = video.muted ? '開聲音' : '關聲音'; };
-      snd.addEventListener('click', () => { video.muted = !video.muted; label(); if (video.paused) playVideo(); });
-      label();
+      const label = (v) => { snd.textContent = v.muted ? '開聲音' : '關聲音'; };
+      snd.addEventListener('click', () => { const v = videos.get(cur); if (!v) return; v.muted = !v.muted; label(v); if (v.paused) playVideo(v); });
       main.append(badge, snd);
-      ['play', 'pause'].forEach((ev) => video.addEventListener(ev, () => main.classList.toggle('is-paused', video.paused)));
-      main.classList.add('is-paused');
+      syncVideo = () => {
+        const now = videos.get(cur);
+        main.classList.toggle('is-video', !!now);
+        videos.forEach((v) => { if (v !== now) v.pause(); });
+        if (!now) return;
+        snd.hidden = thumbs[cur].hasAttribute('data-silent'); // 沒有聲音的影片不顯示聲音鈕
+        label(now);
+        main.classList.toggle('is-paused', now.paused);
+        if (inView && !reduceMotion) playVideo(now); else now.pause();
+      };
+      videos.forEach((v, at) => ['play', 'pause'].forEach((ev) => v.addEventListener(ev, () => { if (at === cur) main.classList.toggle('is-paused', v.paused); })));
       new IntersectionObserver((en) => { inView = en[en.length - 1].isIntersecting; syncVideo(); }, { threshold: 0.3 }).observe(main);
     }
     // 顏色圓圈：點了切到那個顏色的正反面圖；滑到某色的圖時，圓圈也跟著標示
@@ -319,7 +324,7 @@
       pickColor(i);
       thumbs.forEach((b, k) => b.classList.toggle('is-active', k === i));
       $('.at-count', main).textContent = `${i + 1} / ${thumbs.length}`;
-      main.classList.toggle('is-poster', thumbs[i].dataset.full.includes('-poster.')); // 圖下方有中文名，張數移到右上角
+      main.classList.toggle('is-poster', !thumbs[i].dataset.video && thumbs[i].dataset.full.includes('-poster.')); // 圖下方有中文名，張數移到右上角
       const li = thumbs[i].parentElement;
       strip.scrollTo({ left: li.offsetLeft - strip.offsetLeft - li.offsetWidth, behavior: 'smooth' });
     };
@@ -367,7 +372,8 @@
     atTrack.addEventListener('click', (e) => {
       if (dragged) { dragged = false; e.stopPropagation(); return; }
       // 影片那張：點一下是播放／暫停，不開大圖
-      if (video && cur === videoAt) { e.stopPropagation(); if (video.paused) playVideo(); else video.pause(); }
+      const v = videos.get(cur);
+      if (v) { e.stopPropagation(); if (v.paused) playVideo(v); else v.pause(); }
     });
   }
 

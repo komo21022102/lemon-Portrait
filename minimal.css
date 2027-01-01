@@ -831,3 +831,4 @@ body.menu-open .line-fab, body:has(.lightbox:not([hidden])) .line-fab { display:
 /* 長袖尺寸表後面：洗滌與保養須知（電腦版置中一列，手機版是最後一張） */
 .at-size-row img.at-care { grid-column: 1 / -1; justify-self: center; width: 100%; max-width: 760px; }
 @media (max-width: 640px) { .at-size-row { align-items: flex-start; } .at-size-row img.at-care { width: 86%; min-width: 0; aspect-ratio: 1400 / 1371; object-fit: contain; background: #fff; } }
+.at-main .at-sound[hidden] { display: none !important; }
