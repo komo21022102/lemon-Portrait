@@ -828,3 +828,6 @@ body.menu-open .line-fab, body:has(.lightbox:not([hidden])) .line-fab { display:
 .ds-quote-total .ds-quote-ask { font-size: 18px; letter-spacing: .06em; }
 /* 名稱插畫：張數移到右上角，不蓋住圖下方的中文名 */
 .at-main.is-poster .at-count { top: 14px; right: 14px; bottom: auto; left: auto; transform: none; }
+/* 注意事項下方：洗滌與保養須知 */
+.at-care { display: block; width: 100%; max-width: 760px; height: auto; margin: clamp(32px, 4vw, 48px) auto 0; border: 1px solid var(--line); }
+.at-care + .at-size-row { margin-top: 24px; }
